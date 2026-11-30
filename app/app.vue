@@ -16,6 +16,10 @@
       </Teleport>
     </main>
   </NuxtLayout>
+
+  <ClientOnly>
+    <CookieBanner />
+  </ClientOnly>
 </template>
 
 <script setup lang="ts">
