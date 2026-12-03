@@ -7,7 +7,11 @@ import type {
   RequestVerificationLinkRes,
   ChangePasswordReq,
   ChangePasswordRes,
+  DeleteAccountReq,
+  DeleteAccountRes,
+  ReactivateAccountRes,
 } from '@/types/user'
+import type { LoginReq } from '@/types/auth'
 
 export const userApi = (http: HttpClient) => ({
   activate: (body: ActivateUserReq) =>
@@ -22,6 +26,14 @@ export const userApi = (http: HttpClient) => ({
     http.post<UserDetailRes>(apiRoutes.user.detail, undefined, options),
   changePassword: (body: ChangePasswordReq) =>
     http.post<ChangePasswordRes>(apiRoutes.user.password, body, {
+      skipLogoutOn401: true,
+    }),
+  deleteAccount: (body: DeleteAccountReq) =>
+    http.post<DeleteAccountRes>(apiRoutes.user.deleteAccount, body, {
+      skipLogoutOn401: true,
+    }),
+  reactivateAccount: (body: LoginReq) =>
+    http.post<ReactivateAccountRes>(apiRoutes.user.reactivateAccount, body, {
       skipLogoutOn401: true,
     }),
 })

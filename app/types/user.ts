@@ -70,3 +70,17 @@ export interface ChangePasswordRes {
   status: number
   msg: string
 }
+
+export interface DeleteAccountReq {
+  password: string
+}
+export interface DeleteAccountRes {
+  status: number
+  msg: string
+  deletion_date: string
+  balance_forfeited: number
+}
+export interface ReactivateAccountRes {
+  status: number
+  msg: string
+}

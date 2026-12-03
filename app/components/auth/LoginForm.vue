@@ -72,6 +72,13 @@
         </NuxtLink>
       </div>
     </div>
+
+    <ReactivateAccountModal
+      v-model:open="reactivating"
+      :credentials="credentials"
+      :deletion-date="deletionDate"
+      @reactivated="login(credentials)"
+    />
   </div>
 </template>
 
@@ -79,6 +86,7 @@
 import * as Yup from 'yup'
 import { useField, useForm } from 'vee-validate'
 import { apiClient } from '@/repository/api'
+import type { LoginReq } from '@/types/auth'
 
 const { activated } = useRoute().query
 const { $toast } = useNuxtApp()
@@ -99,6 +107,9 @@ const { value: email } = useField<string>('email')
 const { value: password } = useField<string>('password')
 const loading = ref(false)
 const errorMessage = ref('')
+const reactivating = ref(false)
+const credentials = ref<LoginReq>({ email: '', password: '' })
+const deletionDate = ref('')
 
 const disabled = computed(() => {
   return loading.value || !meta.value.valid
@@ -110,23 +121,28 @@ onMounted(() => {
   }
 })
 
-const onSubmit = handleSubmit(async (values) => {
+const login = async (body: LoginReq) => {
   try {
     loading.value = true
     errorMessage.value = ''
-    const response = await apiClient.auth.login({
-      email: values.email,
-      password: values.password,
-    })
+    const response = await apiClient.auth.login(body)
     if (response.status === 1) {
       persistSession(response)
     } else if (response.status === -2 || response.status === -3) {
       errorMessage.value = response.msg
+    } else if (response.status === -4) {
+      credentials.value = body
+      deletionDate.value = response.deletion_date
+      reactivating.value = true
     }
   } catch (err) {
     errorMessage.value = formatErrorResponse(err)
   } finally {
     loading.value = false
   }
-})
+}
+
+const onSubmit = handleSubmit((values) =>
+  login({ email: values.email, password: values.password }),
+)
 </script>
