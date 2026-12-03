@@ -47,16 +47,27 @@
             </button>
           </div>
 
-          <UiAutoComplete
-            v-model="senderName"
-            name="senderName"
-            label="Sender name"
-            maxlength="11"
-            placeholder="MyBrand"
-            :options="senderOptions"
-            hint="Fill Only Unique Name 5 to 11 characters."
-            :error="errors.senderName"
-          />
+          <div>
+            <UiAutoComplete
+              v-model="senderName"
+              name="senderName"
+              label="Sender name"
+              maxlength="11"
+              placeholder="MyBrand"
+              :options="senderOptions"
+              :error="errors.senderName"
+            />
+            <p class="text-muted-foreground mt-1.5 text-xs">
+              Test Your Sender Before Sending To Bulk.
+              <NuxtLink
+                to="/caution-words"
+                class="text-primary font-semibold"
+                target="_blank"
+              >
+                Read more
+              </NuxtLink>
+            </p>
+          </div>
         </div>
 
         <div>
