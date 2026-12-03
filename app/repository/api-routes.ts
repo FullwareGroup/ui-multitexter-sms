@@ -13,6 +13,8 @@ export const apiRoutes = {
     resendActivation: '/user/resend-activate',
     detail: '/detail',
     password: '/change-password',
+    deleteAccount: '/delete-account',
+    reactivateAccount: '/reactivate-account',
   },
   contact: {
     contactSales: '/contact-sales',

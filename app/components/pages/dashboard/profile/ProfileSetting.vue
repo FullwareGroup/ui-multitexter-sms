@@ -24,7 +24,10 @@
 
             <span
               aria-hidden="true"
-              :class="['border-border block h-16 rounded-lg border', theme.preview]"
+              :class="[
+                'border-border block h-16 rounded-lg border',
+                theme.preview,
+              ]"
             />
 
             <span class="mt-3 flex items-center gap-2">
@@ -68,7 +71,37 @@
       </UiButton>
     </section>
 
+    <section
+      class="border-border bg-surface flex flex-wrap items-center justify-between gap-4 rounded-2xl border p-6"
+    >
+      <div class="flex items-start gap-3">
+        <span
+          class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-red-500/10 text-red-500"
+        >
+          <Trash2Icon class="size-5" />
+        </span>
+        <div>
+          <h2 class="font-semibold">Account</h2>
+          <p class="text-muted-foreground mt-1 max-w-md text-sm">
+            Delete your account and all associated data.
+          </p>
+        </div>
+      </div>
+      <UiButton variant="danger" radius="lg" @click="deletingAccount = true">
+        Delete account
+      </UiButton>
+    </section>
+
     <ChangePasswordModal v-model:open="changingPassword" />
+    <DeleteAccountModal
+      v-model:open="deletingAccount"
+      @deleted="onAccountDeleted"
+    />
+    <DeletionScheduledModal
+      v-model:open="deletionScheduled"
+      :deletion-date="deletionDate"
+      :balance-forfeited="balanceForfeited"
+    />
   </div>
 </template>
 
@@ -79,10 +112,22 @@ import {
   MonitorIcon,
   MoonIcon,
   SunIcon,
+  Trash2Icon,
 } from '@lucide/vue'
 
 const colorMode = useColorMode()
+
 const changingPassword = ref(false)
+const deletingAccount = ref(false)
+const deletionScheduled = ref(false)
+const deletionDate = ref('')
+const balanceForfeited = ref(0)
+
+const onAccountDeleted = (date: string, forfeited: number) => {
+  deletionDate.value = date
+  balanceForfeited.value = forfeited
+  deletionScheduled.value = true
+}
 
 const themes = [
   {
@@ -90,8 +135,7 @@ const themes = [
     label: 'System',
     description: 'Match your device setting',
     icon: MonitorIcon,
-    preview:
-      'bg-linear-to-br from-[#f5f5f5] from-50% to-[#08090a] to-50%',
+    preview: 'bg-linear-to-br from-[#f5f5f5] from-50% to-[#08090a] to-50%',
   },
   {
     value: 'light',

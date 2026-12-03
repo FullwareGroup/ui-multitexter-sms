@@ -11,6 +11,8 @@ export interface LoginRes {
   token: string
   data: User
   msg: string
+  pending_deletion: boolean
+  deletion_date: string
 }
 
 export interface SignUpReq {
