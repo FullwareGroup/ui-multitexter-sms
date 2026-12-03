@@ -1,0 +1,54 @@
+/* ==========================================================================
+   Colour fixes for older browsers (Chrome < 111)
+   --------------------------------------------------------------------------
+   Tailwind v4 writes colours with two features Chrome 111 introduced:
+   oklch() for its built-in palette, and color-mix() for opacity modifiers
+   like `bg-surface/70`. Older browsers, e.g. Chrome 109 (the last release
+   for Windows 7/8.1), drop those colours, so elements go transparent or fall
+   back to the wrong colour.
+
+   Opacity modifiers on theme colours are handled by
+   modules/theme-color-fallback.ts, so they need nothing here.
+
+   Imported from main.css. Delete this file, its @import and that module
+   once those browsers no longer need supporting.
+   ========================================================================== */
+
+/* 1. Tailwind palette
+   Hex versions of every built-in palette shade the app uses. Tailwind then
+   writes these instead of oklch(), so `bg-red-600` etc. work everywhere.
+   A newly used palette shade (e.g. `text-blue-500`) needs a line here. */
+@theme {
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-yellow-400: #facc15;
+  --color-sky-300: #7dd3fc;
+  --color-sky-950: #082f49;
+}
+
+/* 2. Blog post body (`.post-content` in pages/blog/[slug].vue)
+   That page fades three prose colours with color-mix(), so older browsers
+   show them at full strength. These are the same fades of the brand theme's
+   sand foreground (#d8cbb3), which the blog always uses. `.theme-brand`
+   lifts the selector above the page's scoped rule. */
+@supports not (color: color-mix(in lab, red, red)) {
+  .theme-brand .prose.post-content {
+    --tw-prose-body: rgb(216 203 179 / 82%);
+    --tw-prose-bullets: rgb(216 203 179 / 35%);
+    --tw-prose-pre-code: rgb(216 203 179 / 85%);
+  }
+}
