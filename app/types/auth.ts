@@ -43,8 +43,16 @@ export interface ForgotPasswordRes {
 
 export interface ResetCodeCheckRes {
   status: number
-  resetcode: string
-  email: string
+  data: {
+    id: number
+    email: string
+    emailhash: string
+    resetcode: string
+    ip4address: string
+    browser: string
+    created: null
+    modified: string
+  }
   msg: string
 }
 
