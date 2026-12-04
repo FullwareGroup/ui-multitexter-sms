@@ -184,8 +184,8 @@ const checkResetLink = async () => {
   try {
     const response = await apiClient.auth.resetCodeCheck(token)
     if (response.status === 1) {
-      email.value = response.email
-      resetCode.value = response.resetcode
+      email.value = response.data.email
+      resetCode.value = response.data.resetcode
       linkState.value = 'valid'
     } else {
       linkError.value = response.msg
