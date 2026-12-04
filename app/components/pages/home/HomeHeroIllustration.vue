@@ -138,10 +138,8 @@
     </div>
 
     <div
-      v-for="(network, index) in networks"
+      v-for="network in networks"
       :key="network.name"
-      v-motion-pop-visible-once
-      :delay="450 + index * 100"
       class="border-border bg-surface absolute left-[66%] flex h-[16%] w-[32%] items-center gap-[2cqw] rounded-[2.4cqw] border px-[2.4cqw] shadow-lg shadow-black/30"
       :style="{ top: network.top }"
     >
@@ -162,11 +160,7 @@
       </span>
     </div>
 
-    <div
-      v-motion-pop-visible-once
-      :delay="900"
-      class="absolute top-[1.5%] left-[30%]"
-    >
+    <div class="absolute top-[1.5%] left-[30%]">
       <div
         class="float border-border bg-surface/90 flex items-center gap-[1.6cqw] rounded-[2.4cqw] border py-[1.6cqw] pr-[3cqw] pl-[1.6cqw] shadow-xl shadow-black/30 backdrop-blur"
       >
@@ -186,11 +180,7 @@
       </div>
     </div>
 
-    <div
-      v-motion-pop-visible-once
-      :delay="1000"
-      class="absolute bottom-[2%] left-[24%]"
-    >
+    <div class="absolute bottom-[2%] left-[24%]">
       <div
         class="float float-late border-border bg-surface/90 flex items-center gap-[1.6cqw] rounded-[2.4cqw] border py-[1.6cqw] pr-[3cqw] pl-[1.6cqw] shadow-xl shadow-black/30 backdrop-blur"
       >

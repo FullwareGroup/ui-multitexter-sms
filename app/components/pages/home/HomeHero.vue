@@ -14,7 +14,6 @@
     >
       <div>
         <p
-          v-motion-fade-visible-once
           class="border-border bg-surface/60 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur"
         >
           <span class="size-1.5 shrink-0 rounded-full bg-emerald-500" />
@@ -22,8 +21,6 @@
         </p>
 
         <h1
-          v-motion-reveal
-          :delay="100"
           class="mt-6 text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl xl:text-6xl"
         >
           Send Bulk SMS.
@@ -31,15 +28,13 @@
         </h1>
 
         <p
-          v-motion-fade-visible-once
-          :delay="300"
           class="text-muted-foreground mt-6 max-w-xl text-base leading-relaxed sm:text-lg"
         >
           Reach thousands of people on any network in Nigeria with one click, at
           one unit per SMS, with instant delivery reports.
         </p>
 
-        <div v-motion-fade-visible-once :delay="450" class="mt-8">
+        <div class="mt-8">
           <NuxtLink
             to="/signup"
             class="bg-primary text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 inline-flex h-12 items-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors ease-in outline-none focus-visible:ring-3"
@@ -50,7 +45,7 @@
         </div>
       </div>
 
-      <div v-motion-slide-visible-once-right :delay="250">
+      <div>
         <HomeHeroIllustration />
       </div>
     </div>
