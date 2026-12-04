@@ -200,3 +200,44 @@ export interface MessageReq {
   recurrentCount?: number
   sendLater?: boolean
 }
+
+export type MessageIssueSeverity = 'error' | 'warning' | 'info'
+
+export interface MessageValidationIssue {
+  code: string
+  severity: MessageIssueSeverity
+  field: string
+  message: string
+  suggestion: string
+  details?: {
+    words?: string[]
+    count?: number
+    numbers?: string[]
+    reasons?: Record<string, { count: number; numbers: string[] }>
+  }
+}
+
+export interface MessageValidation {
+  ok: boolean
+  summary: { errors: number; warnings: number; info: number }
+  issues: MessageValidationIssue[]
+  sender: { name: string; route: string; registered: boolean }
+  recipients: {
+    checked: number
+    valid: number
+    invalid: number
+    duplicates: number
+    unsubscribed: number
+    from_lists: number
+    networks: Record<string, number>
+  }
+  fingerprint: string
+  checked_at: string
+  cached: boolean
+}
+
+export interface MessageValidateRes {
+  status: number
+  msg: string
+  data: MessageValidation
+}

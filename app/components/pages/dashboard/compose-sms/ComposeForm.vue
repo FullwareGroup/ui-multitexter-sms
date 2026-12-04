@@ -247,8 +247,14 @@
     />
     <AfterHoursModal
       v-model:open="confirmingAfterHours"
-      @send="sendMessage"
+      @send="validateAndSend"
       @schedule="scheduleForMorning"
+    />
+    <MessageIssuesModal
+      v-model:open="review.open"
+      :message="review.message"
+      :issues="review.issues"
+      @confirm="sendMessage"
     />
     <MessageSentModal
       v-model:open="sent.open"
@@ -270,7 +276,12 @@ import type { FetchError } from 'ofetch'
 import { CalendarClockIcon, FilePenIcon, InfoIcon, SendIcon } from '@lucide/vue'
 import { apiClient } from '@/repository/api'
 import type { SelectOption } from '@/components/ui/UiSelect.vue'
-import type { MessageReq, MessageRes, RecurrentType } from '@/types/message'
+import type {
+  MessageReq,
+  MessageRes,
+  MessageValidationIssue,
+  RecurrentType,
+} from '@/types/message'
 
 const NIGERIA = 180
 const STANDARD_SMS = 1
@@ -280,6 +291,7 @@ const DUPLICATE_WINDOW = 60_000
 const EXTERNAL_ROUTE = -2
 const SESSION_EXPIRED = -3
 const INSUFFICIENT_UNITS = -7
+const VALIDATION_FAILED = -1
 
 const listIds = defineModel<number[]>('listIds', { default: () => [] })
 
@@ -392,6 +404,11 @@ const failure = ref({
   open: false,
   reason: 'units' as 'units' | 'external',
   message: '',
+})
+const review = ref({
+  open: false,
+  message: '',
+  issues: [] as MessageValidationIssue[],
 })
 
 let lastSent: { recipients: string; message: string; at: number } | null = null
@@ -612,6 +629,26 @@ const sendMessage = async () => {
   }
 }
 
+const validateAndSend = async () => {
+  try {
+    pending.value = 'send'
+    errorMessage.value = ''
+    const response = await apiClient.message.validateMessage(toRequest())
+    if (response.status === VALIDATION_FAILED || response.data?.ok === false) {
+      pending.value = null
+      review.value = {
+        open: true,
+        message: response.msg,
+        issues: response.data?.issues ?? [],
+      }
+      return
+    }
+  } catch {
+    //
+  }
+  return sendMessage()
+}
+
 const scheduleMessage = async () => {
   try {
     pending.value = 'schedule'
@@ -653,7 +690,7 @@ const sendNow = () => {
     confirmingAfterHours.value = true
     return
   }
-  return sendMessage()
+  return validateAndSend()
 }
 
 const scheduleForMorning = () => {
