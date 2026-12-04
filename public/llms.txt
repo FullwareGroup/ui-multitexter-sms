@@ -13,18 +13,18 @@ Key facts:
 
 ## Product
 
-- [Home](https://multitexter.com/): Overview of the bulk SMS service, payment options, OTP and bank traffic, and the referral programme.
-- [Pricing](https://multitexter.com/pricing): Volume-based price per unit, with a calculator for estimating campaign cost.
-- [SMS Coverage](https://multitexter.com/sms-coverage): Countries and mobile networks Multitexter can deliver to.
-- [Network Status](https://multitexter.com/network-status): Latest delivery updates for MTN, Airtel and other Nigerian networks.
-- [Caution Words](https://multitexter.com/caution-words): Sender names and message content that can block delivery.
-- [Register Sender ID](https://multitexter.com/register-name): Form to request registration of a sender name.
-- [About](https://multitexter.com/about): Company background, telco routes, DND channels and the developer API.
+- [Home](https://www.multitexter.com/): Overview of the bulk SMS service, payment options, OTP and bank traffic, and the referral programme.
+- [Pricing](https://www.multitexter.com/pricing): Volume-based price per unit, with a calculator for estimating campaign cost.
+- [SMS Coverage](https://www.multitexter.com/sms-coverage): Countries and mobile networks Multitexter can deliver to.
+- [Network Status](https://www.multitexter.com/network-status): Latest delivery updates for MTN, Airtel and other Nigerian networks.
+- [Caution Words](https://www.multitexter.com/caution-words): Sender names and message content that can block delivery.
+- [Register Sender ID](https://www.multitexter.com/register-name): Form to request registration of a sender name.
+- [About](https://www.multitexter.com/about): Company background, telco routes, DND channels and the developer API.
 
 ## Developers
 
-- [Developer page](https://multitexter.com/developers): API overview, request parameters and sample code in JavaScript, PHP, Java and C#.
-- [HTTP SMS API 2.0 documentation (PDF)](https://multitexter.com/MultiTexter_HTTP_SMS_API%202.0.pdf): Full API reference.
+- [Developer page](https://www.multitexter.com/developers): API overview, request parameters and sample code in JavaScript, PHP, Java and C#.
+- [HTTP SMS API 2.0 documentation (PDF)](https://www.multitexter.com/MultiTexter_HTTP_SMS_API%202.0.pdf): Full API reference.
 - [Postman documentation](https://documenter.getpostman.com/view/2209864/TzzGFY4f): Interactive API reference.
 
 To send an SMS, POST JSON to `https://app.multitexter.com/v2/app/sms` with:
@@ -40,9 +40,9 @@ Integration help: developer@multitexter.com
 
 ## Sales and support
 
-- [Contact Us](https://multitexter.com/contact): Contact form plus sales and technical support emails.
-- [Contact Sales](https://multitexter.com/contact-sales): Form for custom volume rates and business messaging needs.
-- [Integration Request](https://multitexter.com/requests): Request help building SMS into a website, app or internal tool.
+- [Contact Us](https://www.multitexter.com/contact): Contact form plus sales and technical support emails.
+- [Contact Sales](https://www.multitexter.com/contact-sales): Form for custom volume rates and business messaging needs.
+- [Integration Request](https://www.multitexter.com/requests): Request help building SMS into a website, app or internal tool.
 
 Sales and general enquiries: info@multitexter.com
 Technical support: support@multitexter.com
@@ -52,16 +52,16 @@ Address: 131 Obafemi Awolowo Way, Ikeja, Lagos, Nigeria
 
 ## Blog
 
-- [Blog](https://multitexter.com/blog): How-tos, ideas and updates on using bulk SMS for business. Individual posts live at `/blog/<slug>` and are listed in the sitemap.
+- [Blog](https://www.multitexter.com/blog): How-tos, ideas and updates on using bulk SMS for business. Individual posts live at `/blog/<slug>` and are listed in the sitemap.
 
 ## Get started
 
-- [Sign up](https://multitexter.com/signup): Create an account.
-- [Log in](https://multitexter.com/login): Access the dashboard to send SMS, buy units and view reports.
+- [Sign up](https://www.multitexter.com/signup): Create an account.
+- [Log in](https://www.multitexter.com/login): Access the dashboard to send SMS, buy units and view reports.
 
 ## Optional
 
 - [Android app](https://play.google.com/store/apps/details?id=com.multitexter.multitexterapp): Send, schedule and track bulk SMS from an Android phone.
-- [Terms of Service](https://multitexter.com/terms): Rules for using Multitexter and its services.
-- [Privacy Policy](https://multitexter.com/privacy-policy): How Multitexter collects, uses and shares information.
-- [Sitemap](https://multitexter.com/sitemap.xml): Every public URL, including blog posts.
+- [Terms of Service](https://www.multitexter.com/terms): Rules for using Multitexter and its services.
+- [Privacy Policy](https://www.multitexter.com/privacy-policy): How Multitexter collects, uses and shares information.
+- [Sitemap](https://www.multitexter.com/sitemap.xml): Every public URL, including blog posts.

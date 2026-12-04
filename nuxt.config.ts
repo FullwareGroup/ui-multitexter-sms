@@ -163,7 +163,7 @@ export default defineNuxtConfig({
     classSuffix: '',
   },
   site: {
-    url: 'https://multitexter.com',
+    url: 'https://www.multitexter.com',
     name: 'Multitexter',
     description:
       'Smartest, fastest and most reliable bulk text messaging platform across Nigeria and Africa.',
