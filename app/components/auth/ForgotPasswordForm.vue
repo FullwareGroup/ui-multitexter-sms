@@ -56,7 +56,7 @@ const { $toast } = useNuxtApp()
 const schema = Yup.object().shape({
   email: Yup.string().required().email().label('Email address').trim(),
 })
-const { errors, handleSubmit, meta } = useForm({
+const { errors, handleSubmit, meta, resetForm } = useForm({
   validationSchema: schema,
   initialValues: {
     email: '',
@@ -77,6 +77,7 @@ const onSubmit = handleSubmit(async (values) => {
     const response = await apiClient.auth.forgotPassword(values.email)
     if (response.status === 1) {
       $toast.success(response.msg)
+      resetForm({ values: { email: '' } })
     }
   } catch (err) {
     errorMessage.value = formatErrorResponse(err)
