@@ -280,45 +280,6 @@ const DUPLICATE_WINDOW = 60_000
 const EXTERNAL_ROUTE = -2
 const SESSION_EXPIRED = -3
 const INSUFFICIENT_UNITS = -7
-const senderNamesToAvoid = [
-  'Abia',
-  'Adamawa',
-  'Akwa Ibom',
-  'Anambra',
-  'Bauchi',
-  'Bayelsa',
-  'Benue',
-  'Borno',
-  'Cross River',
-  'Delta',
-  'Ebonyi',
-  'Edo',
-  'Ekiti',
-  'Enugu',
-  'Gombe',
-  'Imo',
-  'Jigawa',
-  'Kaduna',
-  'Kano',
-  'Katsina',
-  'Kebbi',
-  'Kogi',
-  'Kwara',
-  'Lagos',
-  'Nasarawa',
-  'Niger',
-  'Ogun',
-  'Ondo',
-  'Osun',
-  'Oyo',
-  'Plateau',
-  'Rivers',
-  'Sokoto',
-  'Taraba',
-  'Yobe',
-  'Zamfara',
-  '2027',
-]
 
 const listIds = defineModel<number[]>('listIds', { default: () => [] })
 
@@ -369,10 +330,7 @@ const schema = Yup.object({
     .test(
       'avoid',
       'This sender name is not allowed.',
-      (value = '') =>
-        !senderNamesToAvoid.some(
-          (name) => name.toLowerCase() === value.toLowerCase().trim(),
-        ),
+      (value) => !isRestrictedSenderName(value),
     ),
   recipients: Yup.string()
     .trim()

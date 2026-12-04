@@ -131,7 +131,12 @@ const schema = Yup.object({
   senderName: Yup.string()
     .trim()
     .required('Enter a sender name')
-    .max(11, 'Use 11 characters or fewer'),
+    .max(11, 'Use 11 characters or fewer')
+    .test(
+      'avoid',
+      'This sender name is not allowed.',
+      (value) => !isRestrictedSenderName(value),
+    ),
   message: Yup.string().trim().required('Enter a message'),
 })
 
