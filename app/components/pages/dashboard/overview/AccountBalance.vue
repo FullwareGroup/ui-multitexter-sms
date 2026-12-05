@@ -19,7 +19,7 @@
           <template #leading>
             <CreditCardIcon class="size-4" />
           </template>
-          Buy units
+          Buy Unit
         </UiButton>
         <UiButton
           variant="outline"

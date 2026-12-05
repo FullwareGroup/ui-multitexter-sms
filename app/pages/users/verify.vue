@@ -25,20 +25,23 @@ import { apiClient } from '@/repository/api'
 const route = useRoute()
 const { $toast } = useNuxtApp()
 const userStore = useUserStore()
+const { fetchUserDetails } = useAuth()
 
 onMounted(async () => {
   try {
     const response = await apiClient.user.activate({
       activation_code: route.query.verify as string,
     })
-    if (response.status === 1) {
-      navigateTo(
-        userStore.isLoggedIn ? '/dashboard?activated=1' : '/login?activated=1',
-      )
+    if (response.status === 1 || response.status === -3) {
+      if (!userStore.isLoggedIn) return navigateTo('/login')
+      await fetchUserDetails()
+      navigateTo('/dashboard/compose-sms')
     } else if (response.status === -2) {
-      navigateTo('/resend-activation?activated=0')
-    } else if (response.status === -3) {
-      navigateTo(userStore.isLoggedIn ? '/dashboard?activated=3' : '/login')
+      navigateTo(
+        userStore.isLoggedIn
+          ? '/dashboard/compose-sms?activated=0'
+          : '/resend-activation',
+      )
     } else {
       navigateTo('/')
     }

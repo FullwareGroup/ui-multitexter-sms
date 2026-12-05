@@ -41,7 +41,7 @@ const copies = {
     title: 'Not enough units',
     fallback:
       "You don't have enough units to send this message. Buy more, then try again.",
-    action: 'Buy units',
+    action: 'Buy Unit',
   },
   external: {
     icon: ShieldAlertIcon,
