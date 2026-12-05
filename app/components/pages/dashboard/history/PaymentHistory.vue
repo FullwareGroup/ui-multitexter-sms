@@ -1,7 +1,7 @@
 <template>
   <section>
     <p class="text-muted-foreground text-sm">
-      Online payments you've made to buy units.
+      Online payments you've made to Buy Unit.
     </p>
 
     <div class="mt-4">
@@ -15,7 +15,7 @@
         v-else-if="!rows.length"
         :icon="CreditCard"
         title="No payments yet"
-        description="Payments you make to buy units online will show up here."
+        description="Payments you make to Buy Unit online will show up here."
       />
 
       <div v-else class="border-border overflow-hidden rounded-lg border">

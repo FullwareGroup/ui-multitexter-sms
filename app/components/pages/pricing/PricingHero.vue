@@ -28,7 +28,7 @@
         :delay="300"
         class="text-muted-foreground mt-6 max-w-2xl text-base leading-relaxed sm:text-lg"
       >
-        Our pricing is simple: buy units as you need them, and the more you buy,
+        Our pricing is simple: Buy Unit as you need them, and the more you buy,
         the lower your price per unit. There's no maximum limit to the units you
         can purchase at any time.
       </p>

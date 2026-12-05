@@ -31,6 +31,6 @@ prices.value = data.value?.status === 1 ? sortPrices(data.value.data) : []
 usePageSeo({
   title: 'Bulk SMS Pricing in Nigeria',
   description:
-    'Simple bulk SMS pricing: buy units as you need them, and the more you buy, the lower your price per unit. No maximum limit on the units you can buy.',
+    'Simple bulk SMS pricing: Buy Unit as you need them, and the more you buy, the lower your price per unit. No maximum limit on the units you can buy.',
 })
 </script>

@@ -11,6 +11,6 @@ definePageMeta({
 usePageSeo({
   title: 'Log In',
   description:
-    'Log in to your Multitexter account to send bulk SMS, buy units and view your delivery reports.',
+    'Log in to your Multitexter account to send bulk SMS, Buy Unit and view your delivery reports.',
 })
 </script>
