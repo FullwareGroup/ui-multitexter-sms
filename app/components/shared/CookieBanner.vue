@@ -7,7 +7,7 @@
     leave-to-class="translate-y-4 opacity-0"
   >
     <section
-      v-if="!acknowledged && !isDashboard"
+      v-if="!acknowledged && !isHidden"
       aria-labelledby="cookie-notice-title"
       class="theme-brand bg-surface border-border text-foreground fixed inset-x-4 bottom-24 z-40 rounded-2xl border p-5 shadow-lg shadow-black/20 sm:right-24 sm:bottom-6 sm:left-auto sm:max-w-md"
     >
@@ -46,5 +46,9 @@ const acknowledged = useLocalStorage('cookie-notice-acknowledged', false, {
   writeDefaults: false,
 })
 
-const isDashboard = computed(() => route.meta.layout === 'dashboard')
+const hiddenLayouts = ['dashboard', 'auth']
+
+const isHidden = computed(() =>
+  hiddenLayouts.includes(route.meta.layout as string),
+)
 </script>

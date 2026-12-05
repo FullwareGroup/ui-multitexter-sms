@@ -30,24 +30,26 @@ const route = useRoute()
 const { $toast } = useNuxtApp()
 const { userDetail } = storeToRefs(useUserStore())
 
+const justPaid = useJustPaid()
+
 const listIds = ref<number[]>([])
 const verifyPrompt = ref(false)
 
 onMounted(() => {
-  if (route.query.success !== '1') return
-  navigateTo(
-    { query: { ...route.query, success: undefined } },
-    { replace: true },
-  )
+  if (route.query.activated === '0') {
+    navigateTo(
+      { query: { ...route.query, activated: undefined } },
+      { replace: true },
+    )
+    $toast.error(
+      'Your verification code has expired. Use "Send verification link" to get a new one.',
+    )
+  }
 
-  watch(
-    userDetail,
-    (detail) => {
-      if (detail?.activated === 1) $toast.success('Your payment was successful')
-      else verifyPrompt.value = true
-    },
-    { once: true },
-  )
+  if (justPaid.value && userDetail.value && userDetail.value.activated !== 1) {
+    verifyPrompt.value = true
+  }
+  justPaid.value = false
 })
 
 definePageMeta({

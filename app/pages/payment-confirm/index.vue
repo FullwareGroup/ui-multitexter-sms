@@ -26,6 +26,7 @@ import type { PaymentStatusState } from '@/types/payment'
 
 const route = useRoute()
 const { $toast } = useNuxtApp()
+const justPaid = useJustPaid()
 
 const status = ref<PaymentStatusState>('verifying')
 const message = ref('')
@@ -62,6 +63,7 @@ onMounted(async () => {
     })
     if (response.status === 1) {
       $toast.success(response.msg)
+      justPaid.value = true
       finish('success', response.msg, '/dashboard/compose-sms')
     } else {
       $toast.error(response.msg)

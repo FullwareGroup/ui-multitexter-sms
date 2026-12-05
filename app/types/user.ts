@@ -54,6 +54,19 @@ export interface UserDetail {
   lastmessage: string
   mobilenumber: string
   userid: number
+  messages_sent: number
+  sender_id_status: string
+  suspended: boolean
+  kyc_status: string | null
+  company_name: string | null
+  user_status_id: number
+  flagged: boolean
+  email_verified_at: string
+  phone_verified_at: string | null
+  last_login_at: string | null
+  pending_deletion: boolean
+  deletion_requested_at: string | null
+  deletion_date: string | null
 }
 
 export interface UserDetailRes {
