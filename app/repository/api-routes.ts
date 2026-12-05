@@ -106,6 +106,7 @@ export const apiRoutes = {
     sendMessage: '/sendsms',
     saveAsDraft: '/draft/save',
     editScheduledMessage: (id: number) => `/scheduled/update/${id}`,
+    validateMessage: '/sms/validate',
   },
   personalized: {
     upload: '/personalized/messages',
