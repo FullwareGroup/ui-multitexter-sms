@@ -119,6 +119,12 @@ export default defineNuxtConfig({
           href: '/favicon.ico',
         },
       ],
+      script: [
+        {
+          src: 'https://apis.google.com/js/platform.js',
+          defer: true,
+        },
+      ],
     },
     pageTransition: { name: 'page', mode: 'out-in' },
     layoutTransition: { name: 'layout', mode: 'out-in' },
@@ -197,6 +203,7 @@ export default defineNuxtConfig({
     public: {
       BASE_URL:
         import.meta.env.API_BASE_URL || 'https://app.multitexter.com/v2/app/',
+      GA_ID: 'UA-51790930-1',
     },
   },
   vite: {
