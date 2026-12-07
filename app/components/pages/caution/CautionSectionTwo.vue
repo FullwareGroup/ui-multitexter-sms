@@ -244,12 +244,10 @@ const groups: Group[] = [
       {
         number: '06',
         title: 'No OTP messages',
-        description:
-          'Telcos now treat OTPs as international traffic, so they can’t be sent on this platform.',
+        description: 'Please register your sender Name for good delivery.',
         avoid: ['Your OTP is 482913'],
         instead: {
-          text: 'Send your OTPs on',
-          link: { label: 'smsvend.com', href: 'https://smsvend.com' },
+          text: 'Send verification codes through a dedicated OTP service.',
         },
       },
       {
