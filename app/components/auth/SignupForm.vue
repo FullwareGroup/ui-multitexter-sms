@@ -51,23 +51,14 @@
             :error="errors.password"
           />
           <UiInput
-            id="confirmPassword"
-            v-model="confirmPassword"
-            label="Confirm password"
-            type="password"
-            name="confirmPassword"
-            :error="errors.confirmPassword"
+            id="companyName"
+            v-model="companyName"
+            label="Company name (optional)"
+            type="text"
+            name="companyName"
+            :error="errors.companyName"
           />
         </div>
-        <UiInput
-          id="companyName"
-          v-model="companyName"
-          label="Company name (optional)"
-          type="text"
-          name="companyName"
-          :error="errors.companyName"
-          class="mt-4"
-        />
 
         <UiFormError v-if="errorMessage.length" :message="errorMessage" />
 
@@ -130,11 +121,6 @@ const schema = Yup.object().shape({
     .matches(/[A-Z]/, 'Must contain uppercase')
     .matches(/\d/, 'Must contain a number')
     .matches(/[^A-Za-z0-9]/, 'Must contain a special character'),
-  confirmPassword: Yup.string()
-    .required()
-    .oneOf([Yup.ref('password')], 'Passwords do not match')
-    .label('Confirm password')
-    .trim(),
   companyName: Yup.string().label('Company name').trim(),
   agreeTerms: Yup.boolean().oneOf([true]),
 })
@@ -146,7 +132,6 @@ const { errors, handleSubmit, meta } = useForm({
     email: '',
     phoneNumber: '',
     password: '',
-    confirmPassword: '',
     companyName: '',
     agreeTerms: true,
   },
@@ -156,7 +141,6 @@ const { value: lastName } = useField<string>('lastName')
 const { value: email } = useField<string>('email')
 const { value: phoneNumber } = useField<string>('phoneNumber')
 const { value: password } = useField<string>('password')
-const { value: confirmPassword } = useField<string>('confirmPassword')
 const { value: companyName } = useField<string>('companyName')
 const { value: agreeTerms } = useField<boolean>('agreeTerms')
 const loading = ref(false)
@@ -176,7 +160,7 @@ const onSubmit = handleSubmit(async (values) => {
       lastname: values.lastName,
       password: values.password,
       mobile_number: formatPhoneNumber(values.phoneNumber),
-      password_confirmation: values.confirmPassword,
+      password_confirmation: values.password,
       ref: Number(code),
       source: utm_source as string,
       medium: utm_medium as string,
