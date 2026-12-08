@@ -8,6 +8,7 @@
       </p>
 
       <div class="mt-6 max-w-2xl space-y-6 xl:max-w-264">
+        <ComposeBroadcasts />
         <ComposeVerifyNotice
           v-if="userDetail && userDetail.activated !== 1"
           :email="userDetail.email"

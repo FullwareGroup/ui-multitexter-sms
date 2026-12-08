@@ -15,6 +15,7 @@ import { ReportApi } from './modules/report'
 import { MessageApi } from './modules/message'
 import { PersonalizedApi } from './modules/personalized'
 import { SenderIdApi } from './modules/sender-id'
+import { BroadcastApi } from './modules/broadcast'
 
 const http = new HttpClient()
 
@@ -35,4 +36,5 @@ export const apiClient = {
   message: MessageApi(http),
   personalized: PersonalizedApi(http),
   senderId: SenderIdApi(http),
+  broadcast: BroadcastApi(http),
 }
