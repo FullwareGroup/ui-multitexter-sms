@@ -102,10 +102,10 @@
           class="text-muted-foreground mt-5 max-w-xl text-base leading-relaxed"
         >
           With either Bank Deposits or Online Transfer, payment is easily
-          integrated to give you your SMS units. We accept MasterCard, Verified
-          by Visa, eTranzact, Verve and Interswitch Cards for online payments
-          and for Bank Deposits, First Bank, Diamond Bank, GTBank and Zenith
-          Bank.
+          integrated to get your account credited instantly with SMS units. We
+          accept MasterCard, Verified by Visa, eTranzact, Verve and Interswitch
+          Cards for online payments and for Bank Deposits or Transfer to our
+          Providus Bank Account.
         </p>
         <div v-motion-fade-visible-once :delay="450" class="mt-8">
           <NuxtLink

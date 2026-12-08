@@ -1,5 +1,5 @@
 <template>
-  <div class="mx-auto w-full py-4 sm:py-0 md:max-w-lg">
+  <div class="mx-auto w-full py-4 sm:py-0 md:w-lg">
     <p class="text-2xl font-bold md:text-3xl">Enter verification code</p>
     <p class="text-muted-foreground mt-1">
       We sent a 6-digit code to your email

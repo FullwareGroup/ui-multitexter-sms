@@ -204,12 +204,27 @@ const groups: Group[] = [
       {
         number: '02',
         title: 'No generic words',
-        description: 'Don’t use common, generic words as your sender name.',
+        description: 'Please register your sender Name for good delivery',
         avoid: ['School', 'Church', 'Life', 'Mosque', 'Book'],
         instead: { text: 'Use a name that is unique to you.' },
       },
       {
         number: '03',
+        title: 'No social media or popular brand names',
+        description:
+          'Using a social media platform or an unregistered popular brand name as your sender name will affect delivery.',
+        avoid: ['Instagram', 'MTN', 'Google'],
+        instead: { text: 'Use your own business or brand name.' },
+      },
+      {
+        number: '04',
+        title: 'No state names and years',
+        description: 'Avoid using state names and years in your sender name.',
+        avoid: ['Ekiti2025', 'Rivers2027'],
+        instead: { text: 'Try another unique sender name.' },
+      },
+      {
+        number: '05',
         title: 'No spaces between words',
         description:
           'Don’t separate two or three words with spaces in the sender name box.',
@@ -227,18 +242,16 @@ const groups: Group[] = [
       'What you write in the message matters too. Watch out for these.',
     rules: [
       {
-        number: '04',
+        number: '06',
         title: 'No OTP messages',
-        description:
-          'Telcos now treat OTPs as international traffic, so they can’t be sent on this platform.',
+        description: 'Please register your sender Name for good delivery.',
         avoid: ['Your OTP is 482913'],
         instead: {
-          text: 'Send your OTPs on',
-          link: { label: 'smsvend.com', href: 'https://smsvend.com' },
+          text: 'Send verification codes through a dedicated OTP service.',
         },
       },
       {
-        number: '05',
+        number: '07',
         title: 'Shorten long links',
         description:
           'Avoid long links that contain social media or fintech words, like WhatsApp, Google Meet, Zoom or Paystack links.',

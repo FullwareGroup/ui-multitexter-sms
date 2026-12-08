@@ -339,12 +339,10 @@ const schema = Yup.object({
     .trim()
     .required('Enter a sender name')
     .max(11, 'Use 11 characters or fewer')
-    .test(
-      'avoid',
-      ({ value }) =>
-        `"${value}" may affect delivery. Please try another sender name.`,
-      (value) => !isRestrictedSenderName(value),
-    ),
+    .test('avoid', (value, context) => {
+      const warning = getSenderNameWarning(value)
+      return warning ? context.createError({ message: warning }) : true
+    }),
   recipients: Yup.string()
     .trim()
     .test(

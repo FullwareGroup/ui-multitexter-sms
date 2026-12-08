@@ -14,6 +14,7 @@ export default function useAuth() {
     const token = useCookie(COOKIE_NAMES.AUTH_TOKEN)
     token.value = response.token
     user.value = response.data
+    clearBroadcastCache()
 
     fetchUserDetails(response.token)
 

@@ -119,6 +119,10 @@ export const apiRoutes = {
     update: (id: number) => `/update-sender/${id}`,
     delete: '/delete-sender',
   },
+  broadcast: {
+    loggedInUsers: '/broadcasts',
+    loggedOutUsers: '/broadcasts/guest',
+  },
 } as const
 
 export type ApiRoutes = typeof apiRoutes

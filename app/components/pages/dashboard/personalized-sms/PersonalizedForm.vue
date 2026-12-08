@@ -91,7 +91,7 @@
         to="/dashboard/buy-sms-online"
         class="text-primary hover:text-primary/80 focus-visible:ring-primary/35 mt-2 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium transition-colors outline-none focus-visible:ring-2"
       >
-        Buy units
+        Buy Unit
         <ArrowRightIcon class="size-4" />
       </NuxtLink>
     </div>
@@ -132,12 +132,10 @@ const schema = Yup.object({
     .trim()
     .required('Enter a sender name')
     .max(11, 'Use 11 characters or fewer')
-    .test(
-      'avoid',
-      ({ value }) =>
-        `"${value}" may affect delivery. Please try another sender name.`,
-      (value) => !isRestrictedSenderName(value),
-    ),
+    .test('avoid', (value, context) => {
+      const warning = getSenderNameWarning(value)
+      return warning ? context.createError({ message: warning }) : true
+    }),
   message: Yup.string().trim().required('Enter a message'),
 })
 
