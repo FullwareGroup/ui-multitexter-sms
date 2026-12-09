@@ -3,7 +3,8 @@
     <div class="dashboard-wrapper">
       <h1 class="text-2xl font-bold tracking-tight">Profile</h1>
       <p class="text-muted-foreground mt-1 max-w-xl text-sm">
-        Your account details, how the dashboard looks and your password.
+        Your account details, how the dashboard looks, your password and API
+        key.
       </p>
 
       <UiTabs
