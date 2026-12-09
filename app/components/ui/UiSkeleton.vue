@@ -1,3 +1,3 @@
 <template>
-  <div class="bg-grey dark:bg-grey/10 animate-pulse" />
+  <div class="bg-sand/50 dark:bg-sand/10 animate-pulse" />
 </template>
