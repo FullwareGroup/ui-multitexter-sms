@@ -45,7 +45,6 @@ import { XIcon } from '@lucide/vue'
 import type { Broadcast } from '@/types/broadcast'
 
 const { loadBroadcasts, dismissBroadcast } = useBroadcasts()
-const visibility = useDocumentVisibility()
 const modalShown = useState('broadcast-modal-shown', () => false)
 
 const broadcasts = ref<Broadcast[]>([])
@@ -71,9 +70,16 @@ const dismiss = (broadcast: Broadcast) => {
   broadcasts.value = broadcasts.value.filter((b) => b.id !== broadcast.id)
 }
 
-onMounted(refresh)
+const onVisibilityChange = () => {
+  if (document.visibilityState === 'visible') refresh()
+}
 
-watch(visibility, (state) => {
-  if (state === 'visible') refresh()
+onMounted(() => {
+  refresh()
+  document.addEventListener('visibilitychange', onVisibilityChange)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('visibilitychange', onVisibilityChange)
 })
 </script>
