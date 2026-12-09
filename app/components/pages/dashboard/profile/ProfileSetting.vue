@@ -135,21 +135,21 @@ const themes = [
     label: 'System',
     description: 'Match your device setting',
     icon: MonitorIcon,
-    preview: 'bg-linear-to-br from-[#f5f5f5] from-50% to-[#08090a] to-50%',
+    preview: 'bg-linear-to-br from-[#ebe5d9] from-50% to-[#1e1e1c] to-50%',
   },
   {
     value: 'light',
     label: 'Light',
     description: 'Always use light mode',
     icon: SunIcon,
-    preview: 'bg-[#f5f5f5]',
+    preview: 'bg-[#ebe5d9]',
   },
   {
     value: 'dark',
     label: 'Dark',
     description: 'Always use dark mode',
     icon: MoonIcon,
-    preview: 'bg-[#08090a]',
+    preview: 'bg-[#1e1e1c]',
   },
 ]
 </script>
