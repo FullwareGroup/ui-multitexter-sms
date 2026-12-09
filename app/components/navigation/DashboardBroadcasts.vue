@@ -1,5 +1,5 @@
 <template>
-  <div v-if="banners.length" class="space-y-3">
+  <div v-if="banners.length" class="dashboard-wrapper space-y-3 pt-6">
     <div
       v-for="banner in banners"
       :key="banner.id"
@@ -44,6 +44,7 @@
 import { XIcon } from '@lucide/vue'
 import type { Broadcast } from '@/types/broadcast'
 
+const route = useRoute()
 const { loadBroadcasts, dismissBroadcast } = useBroadcasts()
 const modalShown = useState('broadcast-modal-shown', () => false)
 
@@ -69,6 +70,8 @@ const dismiss = (broadcast: Broadcast) => {
   dismissBroadcast(broadcast)
   broadcasts.value = broadcasts.value.filter((b) => b.id !== broadcast.id)
 }
+
+watch(() => route.path, refresh)
 
 const onVisibilityChange = () => {
   if (document.visibilityState === 'visible') refresh()
