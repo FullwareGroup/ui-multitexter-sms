@@ -14,7 +14,7 @@
 @theme {
   --font-Geist: 'Geist', sans-serif;
 
-  --color-primary: #40c2f3;
+  --color-primary: #0088cc;
   --color-background: #ebe5d9;
   --color-surface: #f1ede4;
   --color-foreground: #0f0f0f;
@@ -55,6 +55,7 @@
   /* Every page outside the dashboard: fixed charcoal and sand, whatever the color mode. */
   .theme-brand {
     color-scheme: dark;
+    --color-primary: #40c2f3;
     --color-background: #1e1e1c;
     --color-surface: #262624;
     --color-foreground: #d8cbb3;
