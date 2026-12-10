@@ -8,6 +8,7 @@
     />
     <div class="dashboard relative lg:ml-60">
       <DashboardHeader @toggle="toggleDrawer = true" />
+      <DashboardBroadcasts />
       <slot />
     </div>
   </div>

@@ -17,6 +17,7 @@ import type {
   RecurrentType,
   MessageReq,
   MessageRes,
+  MessageValidateRes,
 } from '@/types/message'
 
 export const MessageApi = (http: HttpClient) => ({
@@ -99,5 +100,20 @@ export const MessageApi = (http: HttpClient) => ({
       recurrent_count: body.recurrentCount,
       sendlater: body.sendLater,
       source: body.source,
+    }),
+  validateMessage: (body: MessageReq) =>
+    http.post<MessageValidateRes>(apiRoutes.message.validateMessage, {
+      sender_name: body.senderName,
+      message: body.message,
+      recipients: body.recipients,
+      forcednd: body.dnd,
+      listids: body.listIds,
+      country_code: body.countryCode,
+      message_type: body.messageType,
+      source: body.source,
+      sendtime: body.sendTime,
+      recurrent_type: body.recurrentType,
+      recurrent_count: body.recurrentCount,
+      sendlater: body.sendLater,
     }),
 })

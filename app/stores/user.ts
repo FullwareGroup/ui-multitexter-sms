@@ -16,6 +16,7 @@ export const useUserStore = defineStore('user', () => {
   const clearSession = () => {
     user.value = null
     token.value = null
+    clearBroadcastCache()
     // lastVisit.value = null
   }
 

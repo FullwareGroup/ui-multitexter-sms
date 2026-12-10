@@ -106,6 +106,7 @@ export const apiRoutes = {
     sendMessage: '/sendsms',
     saveAsDraft: '/draft/save',
     editScheduledMessage: (id: number) => `/scheduled/update/${id}`,
+    validateMessage: '/sms/validate',
   },
   personalized: {
     upload: '/personalized/messages',
@@ -117,6 +118,10 @@ export const apiRoutes = {
     create: '/register-sender',
     update: (id: number) => `/update-sender/${id}`,
     delete: '/delete-sender',
+  },
+  broadcast: {
+    loggedInUsers: '/broadcasts',
+    loggedOutUsers: '/broadcasts/guest',
   },
 } as const
 
