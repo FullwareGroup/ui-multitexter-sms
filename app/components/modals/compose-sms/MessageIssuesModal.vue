@@ -107,7 +107,7 @@ const copy = computed(() =>
         icon: TriangleAlertIcon,
         tone: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
         title: 'Check your message before sending',
-        fallback: 'We found a few things that may need your attention.',
+        fallback: '',
       },
 )
 
