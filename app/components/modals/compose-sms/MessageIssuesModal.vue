@@ -106,7 +106,7 @@ const copy = computed(() =>
     : {
         icon: TriangleAlertIcon,
         tone: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
-        title: 'Check your message before sending',
+        title: 'Your sender name may affect delivery',
         fallback: '',
       },
 )
