@@ -15,15 +15,23 @@
         autocomplete="current-password"
         :error="errors.currentPassword"
       />
-      <UiInput
-        v-model="password"
-        type="password"
-        name="password"
-        label="New password"
-        autocomplete="new-password"
-        hint="At least 12 characters, with an uppercase letter, a number and a special character."
-        :error="errors.password"
-      />
+      <div>
+        <UiInput
+          v-model="password"
+          type="password"
+          name="password"
+          label="New password"
+          autocomplete="new-password"
+          hint="At least 12 characters, with an uppercase letter, a number and a special character."
+          :error="isPasswordFocused ? undefined : errors.password"
+          @focus="isPasswordFocused = true"
+          @blur="handlePasswordBlur"
+        />
+        <PasswordCheckDropdown
+          :open="open && isPasswordFocused"
+          :password="password"
+        />
+      </div>
       <UiInput
         v-model="confirmPassword"
         type="password"
@@ -100,8 +108,14 @@ const { value: password } = useField<string>('password')
 const { value: confirmPassword } = useField<string>('confirmPassword')
 const loading = ref(false)
 const errorMessage = ref('')
+const isPasswordFocused = ref(false)
 
 const disabled = computed(() => loading.value || !meta.value.valid)
+
+const handlePasswordBlur = () => {
+  isPasswordFocused.value = false
+  errorMessage.value = ''
+}
 
 watch(open, (isOpen) => {
   if (!isOpen) return

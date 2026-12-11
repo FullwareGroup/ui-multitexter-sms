@@ -42,14 +42,22 @@
           />
         </div>
         <div class="mt-4 grid grid-cols-1 gap-2 md:grid-cols-2">
-          <UiInput
-            id="password"
-            v-model="password"
-            label="Password"
-            type="password"
-            name="password"
-            :error="errors.password"
-          />
+          <div>
+            <UiInput
+              id="password"
+              v-model="password"
+              label="Password"
+              type="password"
+              name="password"
+              :error="isPasswordFocused ? undefined : errors.password"
+              @focus="isPasswordFocused = true"
+              @blur="handlePasswordBlur"
+            />
+            <PasswordCheckDropdown
+              :open="isPasswordFocused"
+              :password="password"
+            />
+          </div>
           <UiInput
             id="companyName"
             v-model="companyName"
@@ -145,10 +153,16 @@ const { value: companyName } = useField<string>('companyName')
 const { value: agreeTerms } = useField<boolean>('agreeTerms')
 const loading = ref(false)
 const errorMessage = ref<string | string[]>('')
+const isPasswordFocused = ref(false)
 
 const disabled = computed(() => {
   return loading.value || !meta.value.valid
 })
+
+const handlePasswordBlur = () => {
+  isPasswordFocused.value = false
+  errorMessage.value = ''
+}
 
 const onSubmit = handleSubmit(async (values) => {
   try {
