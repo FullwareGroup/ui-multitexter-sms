@@ -26,7 +26,7 @@
         class="border-border bg-surface hover:border-foreground/20 aria-expanded:border-foreground/20 focus-visible:outline-primary flex w-full cursor-pointer items-center gap-3 rounded-lg border p-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         <span
-          class="bg-primary flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-black"
+          class="bg-primary flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
         >
           <template v-if="initials">{{ initials }}</template>
           <User v-else :size="16" />

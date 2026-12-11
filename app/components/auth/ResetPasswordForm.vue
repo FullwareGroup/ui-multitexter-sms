@@ -31,15 +31,22 @@
           disabled
           :error="errors.email"
         />
-        <UiInput
-          id="password"
-          v-model="password"
-          label="New password"
-          type="password"
-          name="password"
-          :error="errors.password"
-          class="mt-4"
-        />
+        <div class="mt-4">
+          <UiInput
+            id="password"
+            v-model="password"
+            label="New password"
+            type="password"
+            name="password"
+            :error="isPasswordFocused ? undefined : errors.password"
+            @focus="isPasswordFocused = true"
+            @blur="handlePasswordBlur"
+          />
+          <PasswordCheckDropdown
+            :open="isPasswordFocused"
+            :password="password"
+          />
+        </div>
         <UiInput
           id="confirmPassword"
           v-model="confirmPassword"
@@ -167,6 +174,7 @@ const { value: password } = useField<string>('password')
 const { value: confirmPassword } = useField<string>('confirmPassword')
 const loading = ref(false)
 const errorMessage = ref('')
+const isPasswordFocused = ref(false)
 
 const linkState = ref<'checking' | 'valid' | 'invalid' | 'error'>(
   token ? 'checking' : 'invalid',
@@ -177,6 +185,11 @@ const resetCode = ref('')
 const disabled = computed(() => {
   return loading.value || !meta.value.valid
 })
+
+const handlePasswordBlur = () => {
+  isPasswordFocused.value = false
+  errorMessage.value = ''
+}
 
 const checkResetLink = async () => {
   linkState.value = 'checking'
