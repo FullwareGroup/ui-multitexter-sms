@@ -203,7 +203,7 @@ export default defineNuxtConfig({
     public: {
       BASE_URL:
         import.meta.env.API_BASE_URL || 'https://app.multitexter.com/v2/app/',
-      GA_ID: 'UA-51790930-1',
+      GA_ID: 'G-4KJDHPERY4',
     },
   },
   vite: {

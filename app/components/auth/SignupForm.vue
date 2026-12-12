@@ -115,6 +115,7 @@ import { apiClient } from '@/repository/api'
 
 const { ref: code, utm_source, utm_medium, utm_campaign } = useRoute().query
 const { persistSession } = useAuth()
+const { $gtag } = useNuxtApp()
 
 const schema = Yup.object().shape({
   firstName: Yup.string().required().label('Firstname').trim(),
@@ -181,6 +182,10 @@ const onSubmit = handleSubmit(async (values) => {
       campaign: utm_campaign as string,
     })
     if (response.status === 1) {
+      $gtag('event', 'sign_up', {
+        method: 'email',
+        ref: code ? String(code) : undefined,
+      })
       const result = await apiClient.auth.login({
         email: values.email,
         password: values.password,

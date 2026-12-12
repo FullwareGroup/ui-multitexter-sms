@@ -4,9 +4,10 @@ declare global {
   }
 }
 
-export default defineNuxtPlugin(() => {
+const LIVE_HOST = 'www.multitexter.com'
+
+export default defineNuxtPlugin((nuxtApp) => {
   const id = useRuntimeConfig().public.GA_ID
-  if (!id) return
 
   window.dataLayer = window.dataLayer || []
   const gtag: (...args: unknown[]) => void = function () {
@@ -15,21 +16,34 @@ export default defineNuxtPlugin(() => {
     window.dataLayer.push(arguments)
   }
 
-  gtag('js', new Date())
-  gtag('config', id)
+  if (id && window.location.hostname === LIVE_HOST) {
+    gtag('js', new Date())
+    gtag('config', id, { send_page_view: false })
 
-  useRouter().afterEach((to, from, failure) => {
-    if (failure || to.fullPath === from.fullPath) return
-    gtag('event', 'page_view', {
-      page_path: to.fullPath,
-      page_location: window.location.href,
+    let lastLocation = ''
+    // Unhead writes the new <title> in a setTimeout queued at page:finish,
+    // so wait one more task to read the right title.
+    const trackPageView = () => {
+      setTimeout(() => {
+        if (window.location.href === lastLocation) return
+        lastLocation = window.location.href
+        gtag('event', 'page_view', {
+          page_location: window.location.href,
+          page_title: document.title,
+        })
+      })
+    }
+
+    onNuxtReady(() => {
+      trackPageView()
+      nuxtApp.hook('page:finish', trackPageView)
+
+      const script = document.createElement('script')
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
+      script.async = true
+      document.head.append(script)
     })
-  })
+  }
 
-  onNuxtReady(() => {
-    const script = document.createElement('script')
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
-    script.async = true
-    document.head.append(script)
-  })
+  return { provide: { gtag } }
 })
