@@ -6,11 +6,6 @@ export default function useAuth() {
   const { user, userDetail } = storeToRefs(useUserStore())
 
   const persistSession = (response: LoginRes) => {
-    // Check for last visit, capture it, then clear the cookie
-    const lastVisit = useCookie(COOKIE_NAMES.LAST_VISIT)
-    const redirectTo = lastVisit.value
-    lastVisit.value = null
-
     const token = useCookie(COOKIE_NAMES.AUTH_TOKEN)
     token.value = response.token
     user.value = response.data
@@ -18,9 +13,6 @@ export default function useAuth() {
 
     fetchUserDetails(response.token)
 
-    if (redirectTo) {
-      return navigateTo(redirectTo)
-    }
     return navigateTo('/dashboard/compose-sms')
   }
 

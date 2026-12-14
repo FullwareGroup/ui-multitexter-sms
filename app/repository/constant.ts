@@ -7,7 +7,6 @@
  */
 export const COOKIE_NAMES = {
   AUTH_TOKEN: 'multitexter_auth_token',
-  LAST_VISIT: 'last_visit',
 } as const
 
 /**
