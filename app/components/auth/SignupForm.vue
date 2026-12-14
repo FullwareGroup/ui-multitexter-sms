@@ -112,10 +112,11 @@
 import * as Yup from 'yup'
 import { useField, useForm } from 'vee-validate'
 import { apiClient } from '@/repository/api'
+import type { LoginReq } from '@/types/auth'
 
 const { ref: code, utm_source, utm_medium, utm_campaign } = useRoute().query
 const { persistSession } = useAuth()
-const { $gtag } = useNuxtApp()
+const { $gtag, $toast } = useNuxtApp()
 
 const schema = Yup.object().shape({
   firstName: Yup.string().required().label('Firstname').trim(),
@@ -165,6 +166,17 @@ const handlePasswordBlur = () => {
   errorMessage.value = ''
 }
 
+const loginAfterSignup = async (body: LoginReq) => {
+  try {
+    const result = await apiClient.auth.login(body)
+    if (result.status === 1) return persistSession(result)
+  } catch {
+    //
+  }
+  $toast.success('Your account has been created. Log in to continue.')
+  return navigateTo('/login')
+}
+
 const onSubmit = handleSubmit(async (values) => {
   try {
     loading.value = true
@@ -186,13 +198,10 @@ const onSubmit = handleSubmit(async (values) => {
         method: 'email',
         ref: code ? String(code) : undefined,
       })
-      const result = await apiClient.auth.login({
+      await loginAfterSignup({
         email: values.email,
         password: values.password,
       })
-      if (result.status === 1) {
-        persistSession(result)
-      }
     } else if (response.status === -2) {
       errorMessage.value = response.msg
         .split('.')
