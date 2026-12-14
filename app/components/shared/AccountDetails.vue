@@ -12,6 +12,10 @@
 
     <div class="min-w-0 flex-1 space-y-3">
       <div>
+        <div class="text-muted-foreground">Bank</div>
+        <div class="mt-0.5 font-medium">{{ account.bank }}</div>
+      </div>
+      <div>
         <div class="text-muted-foreground">Account name</div>
         <div class="mt-0.5 font-medium">{{ account.name }}</div>
       </div>
@@ -46,6 +50,7 @@ import { CheckIcon, CopyIcon } from '@lucide/vue'
 const { copy, copied } = useClipboard({ legacy: true })
 
 const account = {
+  bank: 'Providus Bank',
   name: 'Fullware Solutions MultiTexter',
   number: '1307669875',
 }
