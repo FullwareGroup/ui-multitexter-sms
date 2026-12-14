@@ -25,7 +25,7 @@ import { apiClient } from '@/repository/api'
 import type { PaymentStatusState } from '@/types/payment'
 
 const route = useRoute()
-const { $toast } = useNuxtApp()
+const { $toast, $gtag } = useNuxtApp()
 const justPaid = useJustPaid()
 
 const status = ref<PaymentStatusState>('verifying')
@@ -56,6 +56,10 @@ onMounted(async () => {
       transaction_id: route.query.transaction_id as string,
     })
     if (response.status === 1) {
+      $gtag('event', 'purchase', {
+        transaction_id: reference.value,
+        payment_type: 'Flutterwave',
+      })
       $toast.success(response.msg)
       justPaid.value = true
       finish('success', response.msg, '/dashboard/compose-sms')
