@@ -58,13 +58,22 @@
               :error="errors.senderName"
             />
             <p class="text-muted-foreground mt-1.5 text-xs">
-              Test Your Sender Before Sending To Bulk.
+              Test your sender ID before sending in bulk.
               <NuxtLink
                 to="/caution-words"
                 class="text-primary font-semibold"
                 target="_blank"
               >
                 Read more
+              </NuxtLink>
+            </p>
+            <p class="text-muted-foreground mt-1.5 text-xs">
+              Need a new sender ID?
+              <NuxtLink
+                to="/dashboard/sender-id-management"
+                class="text-primary font-semibold"
+              >
+                Register one
               </NuxtLink>
             </p>
           </div>
@@ -298,7 +307,7 @@ const listIds = defineModel<number[]>('listIds', { default: () => [] })
 const route = useRoute()
 const { $toast } = useNuxtApp()
 const { fetchUserDetails } = useAuth()
-const { senderIds, fetchSenderIds } = useSenderIds()
+const { senderIds, senderOptions, fetchSenderIds } = useSenderIds()
 const { countries, error: countriesError, fetchCountries } = useCountry()
 const { countContacts } = useContactLists()
 const { draft: quickCompose } = useQuickCompose()
@@ -420,10 +429,6 @@ const {
   checkMessageLength,
   replaceKeyword,
 } = useComposeMessage(recipients, message)
-
-const senderOptions = computed(
-  () => senderIds.value?.map(({ sender }) => sender) ?? [],
-)
 
 const countryOptions = computed<SelectOption[]>(() =>
   (countries.value ?? []).map(({ id, name }) => ({ value: id, label: name })),

@@ -84,18 +84,25 @@
         <div
           v-for="(option, index) in items"
           :id="optionId(index)"
-          :key="option"
+          :key="option.value"
           role="option"
           :aria-selected="index === activeIndex"
+          :aria-disabled="option.disabled || undefined"
           :class="[
-            'flex cursor-pointer items-center gap-2 px-3 py-2 text-base sm:text-sm',
+            'flex items-center gap-2 px-3 py-2 text-base sm:text-sm',
+            option.disabled
+              ? 'text-muted-foreground cursor-not-allowed'
+              : 'cursor-pointer',
             index === activeIndex && 'bg-background',
           ]"
-          @mousemove="activeIndex = index"
+          @mousemove="hover(option, index)"
           @click="select(option)"
         >
-          <span class="min-w-0 flex-1 truncate">{{ option }}</span>
-          <CheckIcon v-if="option === model" class="size-4 shrink-0" />
+          <span class="min-w-0 flex-1 truncate">{{ option.value }}</span>
+          <span v-if="option.hint" class="shrink-0 text-xs">
+            {{ option.hint }}
+          </span>
+          <CheckIcon v-if="option.value === model" class="size-4 shrink-0" />
         </div>
       </div>
     </div>
@@ -117,8 +124,14 @@
 <script setup lang="ts">
 import { CheckIcon, ChevronDownIcon } from '@lucide/vue'
 
+export interface AutoCompleteOption {
+  value: string
+  hint?: string
+  disabled?: boolean
+}
+
 interface Props {
-  options: string[]
+  options: (string | AutoCompleteOption)[]
   label?: string
   placeholder?: string
   hint?: string
@@ -181,14 +194,24 @@ const query = ref('')
 const open = ref(false)
 const activeIndex = ref(-1)
 
-const suggestions = computed(() => [...new Set(props.options)])
+const suggestions = computed(() => {
+  const seen = new Set<string>()
+  return props.options
+    .map((option): AutoCompleteOption =>
+      typeof option === 'string' ? { value: option } : option,
+    )
+    .filter(({ value }) => !seen.has(value) && !!seen.add(value))
+})
 const items = computed(() => {
   const term = query.value.trim().toLowerCase()
   if (!term) return suggestions.value
-  return suggestions.value.filter((option) =>
-    option.toLowerCase().startsWith(term),
+  return suggestions.value.filter(({ value }) =>
+    value.toLowerCase().startsWith(term),
   )
 })
+const enabledIndexes = computed(() =>
+  items.value.flatMap((option, index) => (option.disabled ? [] : [index])),
+)
 const expanded = computed(() => open.value && items.value.length > 0)
 
 watch(model, (value) => {
@@ -200,9 +223,22 @@ const close = () => {
   activeIndex.value = -1
 }
 
-const select = (option: string) => {
-  model.value = option
+const select = (option: AutoCompleteOption) => {
+  if (option.disabled) return
+  model.value = option.value
   close()
+}
+
+const hover = (option: AutoCompleteOption, index: number) => {
+  if (!option.disabled) activeIndex.value = index
+}
+
+const step = (down: boolean) => {
+  const order = enabledIndexes.value
+  if (!order.length) return -1
+  const at = order.indexOf(activeIndex.value)
+  if (at === -1) return (down ? order[0] : order.at(-1))!
+  return order[(at + (down ? 1 : -1) + order.length) % order.length]!
 }
 
 const toggle = () => {
@@ -232,13 +268,9 @@ const onKeydown = (event: KeyboardEvent) => {
       const down = event.key === 'ArrowDown'
       if (!expanded.value) {
         open.value = true
-        activeIndex.value = event.altKey ? -1 : down ? 0 : count - 1
+        activeIndex.value = event.altKey ? -1 : step(down)
       } else if (!event.altKey) {
-        activeIndex.value = down
-          ? (activeIndex.value + 1) % count
-          : activeIndex.value <= 0
-            ? count - 1
-            : activeIndex.value - 1
+        activeIndex.value = step(down)
       }
       break
     }
