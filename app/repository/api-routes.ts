@@ -86,7 +86,6 @@ export const apiRoutes = {
     download: '/report/download',
   },
   message: {
-    senderId: '/verified-sender',
     drafts: (page: number) => `/message/draft?page=${page}`,
     draft: (draftId: number) => `/message/draft/${draftId}`,
     deleteDraft: (draftId: number) => `/draft/delete/${draftId}`,
@@ -115,6 +114,7 @@ export const apiRoutes = {
   },
   senderId: {
     lists: '/get-sender',
+    timeline: (id: number) => `/sender/${id}/timeline`,
     create: '/register-sender',
     update: (id: number) => `/update-sender/${id}`,
     delete: '/delete-sender',

@@ -121,11 +121,7 @@ const emit = defineEmits<{ sent: [] }>()
 
 const { $toast } = useNuxtApp()
 const { fetchUserDetails } = useAuth()
-const { senderIds, fetchSenderIds } = useSenderIds()
-
-const senderOptions = computed(
-  () => senderIds.value?.map(({ sender }) => sender) ?? [],
-)
+const { senderIds, senderOptions, fetchSenderIds } = useSenderIds()
 
 const schema = Yup.object({
   senderName: Yup.string()
