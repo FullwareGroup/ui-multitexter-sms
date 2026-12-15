@@ -8,6 +8,8 @@ const LIVE_HOST = 'www.multitexter.com'
 
 export default defineNuxtPlugin((nuxtApp) => {
   const id = useRuntimeConfig().public.GA_ID
+  const router = useRouter()
+  const tracking = Boolean(id) && window.location.hostname === LIVE_HOST
 
   window.dataLayer = window.dataLayer || []
   const gtag: (...args: unknown[]) => void = function () {
@@ -16,34 +18,45 @@ export default defineNuxtPlugin((nuxtApp) => {
     window.dataLayer.push(arguments)
   }
 
-  if (id && window.location.hostname === LIVE_HOST) {
-    gtag('js', new Date())
-    gtag('config', id, { send_page_view: false })
+  // ?payment=successful is a one-time marker for conversion tags. Drop it once
+  // the page view has it, so a refresh or bookmark doesn't count the payment again.
+  const clearPaymentMarker = () => {
+    const { query } = router.currentRoute.value
+    if (!('payment' in query)) return
+    router.replace({ query: { ...query, payment: undefined } })
+  }
 
-    let lastLocation = ''
-    // Unhead writes the new <title> in a setTimeout queued at page:finish,
-    // so wait one more task to read the right title.
-    const trackPageView = () => {
-      setTimeout(() => {
-        if (window.location.href === lastLocation) return
+  let lastLocation = ''
+  // Unhead writes the new <title> in a setTimeout queued at page:finish,
+  // so wait one more task to read the right title.
+  const trackPageView = () => {
+    setTimeout(() => {
+      if (tracking && window.location.href !== lastLocation) {
         lastLocation = window.location.href
         gtag('event', 'page_view', {
           page_location: window.location.href,
           page_title: document.title,
         })
-      })
-    }
-
-    onNuxtReady(() => {
-      trackPageView()
-      nuxtApp.hook('page:finish', trackPageView)
-
-      const script = document.createElement('script')
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
-      script.async = true
-      document.head.append(script)
+      }
+      clearPaymentMarker()
     })
   }
+
+  if (tracking) {
+    gtag('js', new Date())
+    gtag('config', id, { send_page_view: false })
+  }
+
+  onNuxtReady(() => {
+    trackPageView()
+    nuxtApp.hook('page:finish', trackPageView)
+
+    if (!tracking) return
+    const script = document.createElement('script')
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
+    script.async = true
+    document.head.append(script)
+  })
 
   return { provide: { gtag } }
 })

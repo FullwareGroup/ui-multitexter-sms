@@ -68,7 +68,11 @@ onMounted(async () => {
       })
       $toast.success(response.msg)
       justPaid.value = true
-      finish('success', response.msg, '/dashboard/compose-sms')
+      finish(
+        'success',
+        response.msg,
+        '/dashboard/compose-sms?payment=successful',
+      )
     } else {
       $toast.error(response.msg)
       finish('error', response.msg, '/dashboard/buy-sms-online')
