@@ -127,6 +127,7 @@ const resources = [
   { name: 'Contact Us', link: '/contact' },
   { name: 'About Us', link: '/about' },
   { name: 'Terms & Condition', link: '/terms' },
+  { name: 'FAQs', link: '/faqs' },
 ]
 
 const quickLinks = [
