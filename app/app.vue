@@ -27,7 +27,7 @@ const colorMode = useColorMode()
 const route = useRoute()
 const site = useSiteConfig()
 const { isLoggedIn } = storeToRefs(useUserStore())
-const { fetchUserDetails } = useAuth()
+const { validateSession, fetchUserDetails } = useAuth()
 const { top: topModal } = useModalStack()
 
 const isBrandLayout = computed(() => route.meta.layout !== 'dashboard')
@@ -40,8 +40,8 @@ const canonicalUrl = computed(
   () => `${site.url}${route.path.replace(/\/+$/, '') || '/'}`,
 )
 
-onMounted(() => {
-  if (isLoggedIn.value) {
+onMounted(async () => {
+  if (isLoggedIn.value && (await validateSession())) {
     fetchUserDetails()
   }
 })
