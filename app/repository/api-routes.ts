@@ -1,8 +1,18 @@
 // API Routes - Single source of truth for all API endpoints
 export const apiRoutes = {
   auth: {
-    login: '/login',
-    signup: '/register',
+    register: '/otp/register',
+    verifyPhone: '/otp/verify-phone',
+    resendSms: '/otp/resend',
+    sendEmailCode: '/otp/email',
+    verifyEmail: '/otp/verify-email',
+    login: '/otp/login',
+    verifyLogin: '/otp/verify-login',
+    session: '/otp/session',
+    logout: '/otp/logout',
+    sessions: '/otp/sessions',
+    revokeSession: (id: number) => `/otp/revoke-token/${id}`,
+    revokeAllSessions: '/otp/revoke-tokens',
     forgotPassword: '/password/email',
     checkResetCode: (token: string) =>
       `/password/find/${encodeURIComponent(token)}`,

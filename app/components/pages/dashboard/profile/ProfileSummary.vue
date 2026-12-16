@@ -296,12 +296,7 @@ const onUpdated = (updated: Profile) => {
       ...user.value,
       firstname: updated.firstname,
       lastname: updated.surname,
-      othernames: updated.othername,
-      displayname: updated.displayname,
-      altemail: updated.alternate_email,
-      mobilenumber: updated.mobilenumber,
-      othernumbers: updated.other_number,
-      gender: updated.gender,
+      mobile_number: updated.mobilenumber,
     }
   }
   fetchUserDetails()

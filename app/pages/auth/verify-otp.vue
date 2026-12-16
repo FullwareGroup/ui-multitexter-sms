@@ -5,7 +5,12 @@
 <script setup lang="ts">
 definePageMeta({
   layout: 'auth',
-  middleware: 'guest',
+  middleware: [
+    'guest',
+    () => {
+      if (!useOtpFlow().flow.value) return navigateTo('/login')
+    },
+  ],
 })
 
 useHead({
