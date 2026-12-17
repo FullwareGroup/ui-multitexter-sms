@@ -30,6 +30,16 @@
       >
         How Multitexter collects, uses and shares your information.
       </p>
+      <p
+        v-motion-fade-visible-once
+        :delay="400"
+        class="text-muted-foreground mt-8 text-sm"
+      >
+        Last updated
+        <time datetime="2026-12-17" class="text-foreground font-medium">
+          17 December 2026
+        </time>
+      </p>
     </div>
   </section>
 </template>

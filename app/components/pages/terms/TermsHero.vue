@@ -28,8 +28,18 @@
         :delay="300"
         class="text-muted-foreground mt-6 max-w-2xl text-base leading-relaxed sm:text-lg"
       >
-        The rules for using MultiTexter BulkSMS and its services. Please read
-        them carefully before you register.
+        The rules for using Multitexter and its services. Please read them
+        carefully before you sign up.
+      </p>
+      <p
+        v-motion-fade-visible-once
+        :delay="400"
+        class="text-muted-foreground mt-8 text-sm"
+      >
+        Last updated
+        <time datetime="2026-12-17" class="text-foreground font-medium">
+          17 December 2026
+        </time>
       </p>
     </div>
   </section>
