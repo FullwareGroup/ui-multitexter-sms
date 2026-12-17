@@ -201,10 +201,10 @@
 
       <LegalSection id="ending-access" :number="8" title="Ending your access">
         <p>
-          We may suspend or end your access if you break these Terms, create
-          security or legal risk, fail to pay, or a regulator or network
-          provider requires it. Where fair and lawful, we will warn you and let
-          you fix the problem first.
+          We may suspend or end your access if you carry out any fraudulent
+          things, create security or legal risk, fail to pay, or a regulator or
+          network provider requires it. Where fair and lawful, we will warn you
+          and let you fix the problem first.
         </p>
       </LegalSection>
 
