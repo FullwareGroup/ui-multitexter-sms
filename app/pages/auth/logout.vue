@@ -20,13 +20,17 @@
 </template>
 
 <script setup lang="ts">
-const { clearSession } = useUserStore()
+import { apiClient } from '@/repository/api'
 
-onMounted(() => {
-  setTimeout(() => {
-    clearSession()
-    navigateTo('/login')
-  }, 2000)
+const userStore = useUserStore()
+
+onMounted(async () => {
+  await Promise.allSettled([
+    userStore.isLoggedIn ? apiClient.auth.logout() : undefined,
+    new Promise((resolve) => setTimeout(resolve, 2000)),
+  ])
+  userStore.clearSession()
+  navigateTo('/login')
 })
 
 definePageMeta({

@@ -1,11 +1,11 @@
 import { apiClient } from '@/repository/api'
-import type { LoginRes } from '@/types/auth'
+import type { AuthSuccessRes } from '@/types/auth'
 import { COOKIE_NAMES } from '@/repository/constant'
 
 export default function useAuth() {
   const { user, userDetail } = storeToRefs(useUserStore())
 
-  const persistSession = (response: LoginRes) => {
+  const persistSession = (response: AuthSuccessRes) => {
     const token = useCookie(COOKIE_NAMES.AUTH_TOKEN)
     token.value = response.token
     user.value = response.data
@@ -14,6 +14,16 @@ export default function useAuth() {
     fetchUserDetails(response.token)
 
     return navigateTo('/dashboard/compose-sms')
+  }
+
+  const validateSession = async () => {
+    try {
+      const response = await apiClient.auth.session()
+      if (response.status === 1 && response.data) user.value = response.data
+      return response.status === 1
+    } catch {
+      return false
+    }
   }
 
   const fetchUserDetails = async (token?: string) => {
@@ -31,6 +41,7 @@ export default function useAuth() {
 
   return {
     persistSession,
+    validateSession,
     fetchUserDetails,
   }
 }

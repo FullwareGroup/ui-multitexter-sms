@@ -16,26 +16,19 @@ export interface RequestVerificationLinkRes {
 }
 
 export interface User {
-  id: string
-  activated: number
-  activation_code: string
-  altemail: string
-  api_token: string
-  country_id: number
-  created: string
-  displayname: string
-  email: string
+  id: number
   firstname: string
-  gender: string
-  isflagged: number
-  issales: number
-  lastbonus: string
-  lastmailsent: string
   lastname: string
-  mobilenumber: string
-  othernames: string
-  othernumbers: string
-  referer: string
+  email: string
+  company_name: string | null
+  mobile_number: string
+  user_status_id: number
+  activated: number
+  phone_verified: boolean
+  email_verified: boolean
+  suspended: boolean
+  kyc_status: string | null
+  api_token: string
 }
 
 export interface UserDetail {
