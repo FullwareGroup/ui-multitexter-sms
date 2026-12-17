@@ -16,7 +16,7 @@
         :src="post.featured_image_url"
         :alt="post.title"
         loading="lazy"
-        class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        class="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
       />
       <div
         v-else
