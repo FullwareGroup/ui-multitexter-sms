@@ -22,7 +22,7 @@
           name="password"
           label="New password"
           autocomplete="new-password"
-          hint="At least 12 characters, with an uppercase letter, a number and a special character."
+          hint="At least 8 characters, with an uppercase letter, a number and a special character."
           :error="isPasswordFocused ? undefined : errors.password"
           @focus="isPasswordFocused = true"
           @blur="handlePasswordBlur"
@@ -80,7 +80,7 @@ const schema = Yup.object({
   currentPassword: Yup.string().required('Enter your current password'),
   password: Yup.string()
     .required('Enter a new password')
-    .min(12, 'Must be at least 12 characters')
+    .min(8, 'Must be at least 8 characters')
     .matches(/[A-Z]/, 'Must contain uppercase')
     .matches(/\d/, 'Must contain a number')
     .matches(/[^A-Za-z0-9]/, 'Must contain a special character')

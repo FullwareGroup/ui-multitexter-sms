@@ -151,7 +151,7 @@ const schema = Yup.object().shape({
     .required()
     .label('Password')
     .trim()
-    .min(12, 'Must be at least 12 characters')
+    .min(8, 'Must be at least 8 characters')
     .matches(/[A-Z]/, 'Must contain uppercase')
     .matches(/\d/, 'Must contain a number')
     .matches(/[^A-Za-z0-9]/, 'Must contain a special character'),

@@ -36,7 +36,7 @@ const { password, open } = defineProps<{
 const rules = computed(() => {
   const value = (password ?? '').trim()
   return [
-    { label: 'At least 12 characters', met: value.length >= 12 },
+    { label: 'At least 8 characters', met: value.length >= 8 },
     { label: 'One uppercase letter', met: /[A-Z]/.test(value) },
     { label: 'One number', met: /\d/.test(value) },
     { label: 'One special character', met: /[^A-Za-z0-9]/.test(value) },
