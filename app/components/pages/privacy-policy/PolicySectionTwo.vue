@@ -178,9 +178,6 @@
             <strong>Restrict or object</strong> to processing, including direct
             marketing
           </li>
-          <li>
-            <strong>Move</strong> your data to another provider (portability)
-          </li>
           <li><strong>Withdraw consent</strong> at any time</li>
           <li>
             <strong>Not be subject to</strong> decisions made solely by
@@ -320,7 +317,7 @@ const retention = [
   {
     data: 'Account data',
     period:
-      'While your account is active, then deleted within 30 days of deletion or closure',
+      'While your account is active, then deleted within 21 days of deletion or closure',
   },
   {
     data: 'Contact lists, message content and delivery data',
