@@ -133,6 +133,11 @@ export const apiRoutes = {
     loggedInUsers: '/broadcasts',
     loggedOutUsers: '/broadcasts/guest',
   },
+  kyc: {
+    status: '/kyc/status',
+    submit: '/kyc/submit',
+    submission: '/kyc/submission',
+  },
 } as const
 
 export type ApiRoutes = typeof apiRoutes

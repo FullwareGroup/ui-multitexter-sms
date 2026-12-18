@@ -275,6 +275,10 @@
       :reason="failure.reason"
       :message="failure.message"
     />
+    <AccountSuspendedModal
+      v-model:open="suspended.open"
+      :message="suspended.message"
+    />
   </section>
 </template>
 
@@ -298,7 +302,7 @@ const FLASH_SMS = 2
 const MAX_REPEATS = 10
 const DUPLICATE_WINDOW = 60_000
 const EXTERNAL_ROUTE = -2
-const SESSION_EXPIRED = -3
+const ACCOUNT_SUSPENDED = -3
 const INSUFFICIENT_UNITS = -7
 const VALIDATION_FAILED = -1
 
@@ -412,6 +416,7 @@ const failure = ref({
   reason: 'units' as 'units' | 'external',
   message: '',
 })
+const suspended = ref({ open: false, message: '' })
 const review = ref({
   open: false,
   message: '',
@@ -618,9 +623,8 @@ const sendMessage = async () => {
       }
     } else if (response.status === INSUFFICIENT_UNITS) {
       showFailure('units', response.msg)
-    } else if (response.status === SESSION_EXPIRED) {
-      $toast.error(response.msg)
-      navigateTo('/logout')
+    } else if (response.status === ACCOUNT_SUSPENDED) {
+      suspended.value = { open: true, message: response.msg }
     } else {
       errorMessage.value =
         response.msg || "We couldn't send your message. Please try again."
@@ -672,6 +676,8 @@ const scheduleMessage = async () => {
     if (response.status === 1) {
       $toast.success(response.msg || 'Your message is scheduled.')
       await navigateTo('/dashboard/scheduled-sms')
+    } else if (response.status === ACCOUNT_SUSPENDED) {
+      suspended.value = { open: true, message: response.msg }
     } else {
       errorMessage.value =
         response.msg || "We couldn't schedule your message. Please try again."

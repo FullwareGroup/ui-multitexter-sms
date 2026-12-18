@@ -82,17 +82,17 @@
       </p>
 
       <p
-        v-if="codeSent && showEmailFallback"
+        v-if="codeSent && channel === 'phone'"
         class="text-muted-foreground mt-4 text-center text-sm"
       >
-        Didn't receive the code?
+        Prefer email?
         <button
           type="button"
           class="text-primary cursor-pointer font-semibold disabled:cursor-not-allowed disabled:opacity-50"
           :disabled="sending"
           @click="sendToEmail"
         >
-          Send OTP to your email
+          Send code to your email
         </button>
       </p>
 
@@ -182,12 +182,6 @@ const expiryHint = computed(() => {
 
 const canResend = computed(
   () => channel.value !== 'phone' || (challenge.value.remaining_sends ?? 1) > 0,
-)
-
-const showEmailFallback = computed(
-  () =>
-    channel.value === 'phone' &&
-    (!!challenge.value.email_fallback || challenge.value.remaining_sends === 0),
 )
 
 const focusInput = () => nextTick(() => otpInput.value?.focus())

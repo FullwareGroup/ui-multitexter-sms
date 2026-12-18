@@ -1,7 +1,7 @@
 <template>
   <div class="mx-auto w-full py-4 sm:py-0 md:w-lg">
-    <p class="text-2xl font-bold md:text-3xl">Reset password</p>
-    <p class="text-muted-foreground mt-1">
+    <p class="text-center text-2xl font-bold md:text-3xl">Reset password</p>
+    <p class="text-muted-foreground mt-1 text-center">
       Choose a new password for your account
     </p>
     <div class="border-border bg-surface mt-6 rounded-lg border px-8 py-6">

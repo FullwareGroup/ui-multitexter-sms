@@ -19,8 +19,8 @@
       class="bg-sand/10 pointer-events-none absolute -right-40 -bottom-56 -z-10 size-128 rounded-full blur-3xl"
     />
 
-    <div class="wrapper flex w-full flex-col items-center">
-      <AppLogo class="mb-10" />
+    <div class="wrapper flex flex-col">
+      <AppLogo class="mx-auto mb-10" />
       <slot />
     </div>
   </div>

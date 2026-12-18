@@ -1,7 +1,9 @@
 <template>
   <div class="mx-auto w-full py-4 sm:py-0 md:w-lg">
-    <p class="text-2xl font-bold md:text-3xl">Welcome back</p>
-    <p class="text-muted-foreground mt-1">Sign in to access your account</p>
+    <p class="text-center text-2xl font-bold md:text-3xl">Welcome back</p>
+    <p class="text-muted-foreground mt-1 text-center">
+      Sign in to access your account
+    </p>
     <div class="border-border bg-surface mt-6 rounded-lg border px-8 py-6">
       <form @submit="onSubmit">
         <UiInput
