@@ -3,7 +3,7 @@
     v-model:open="open"
     size="sm"
     title="Turn off the priority route?"
-    description="Numbers on Do Not Disturb (DND) won't receive your message. The priority route reaches them on MTN for 2 units per page."
+    description="Numbers on Do Not Disturb (DND) won't receive your message. The priority route reaches them on MTN for 4 units per page."
   >
     <template #footer="{ close }">
       <UiButton variant="outline" radius="lg" @click="close">

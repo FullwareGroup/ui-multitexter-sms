@@ -7,8 +7,8 @@ export const sortPrices = (list: Price[]) =>
 export default function usePricing() {
   const prices = useState<Price[] | null>('prices', () => null)
   const priceNotes = [
-    'The minimum payment is ₦500 via bank deposit and transfer. Any payment less than this will not be considered.',
-    'Please note that 2 units are charged per SMS page to all networks except T2',
+    'The minimum payment is ₦500 via cash deposit / mobile bank transfer. Any payment less than this will not be credited.',
+    'All networks: MTN, Airtel, Glo and T2 are charged 4 units per SMS page (160 characters)',
   ]
 
   const fetchPrices = async () => {

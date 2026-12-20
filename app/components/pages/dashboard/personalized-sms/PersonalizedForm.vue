@@ -80,7 +80,7 @@
         v-model="priorityRoute"
         name="priorityRoute"
         label="Use the priority route"
-        hint="Reaches MTN numbers on Do Not Disturb (DND). MTN messages cost 2 units per page."
+        hint="Reaches MTN numbers on Do Not Disturb (DND). MTN messages cost 4 units per page."
       />
     </div>
 
