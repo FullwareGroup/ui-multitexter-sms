@@ -58,22 +58,13 @@
               :error="errors.senderName"
             />
             <p class="text-muted-foreground mt-1.5 text-xs">
-              Test your sender ID before sending in bulk.
+              Unique sender ID
               <NuxtLink
                 to="/caution-words"
                 class="text-primary font-semibold"
                 target="_blank"
               >
                 Read more
-              </NuxtLink>
-            </p>
-            <p class="text-muted-foreground mt-1.5 text-xs">
-              Need a new sender ID?
-              <NuxtLink
-                to="/dashboard/sender-id-management"
-                class="text-primary font-semibold"
-              >
-                Register one
               </NuxtLink>
             </p>
           </div>
