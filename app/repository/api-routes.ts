@@ -139,6 +139,15 @@ export const apiRoutes = {
     submit: '/kyc/submit',
     submission: '/kyc/submission',
   },
+  notification: {
+    list: '/notifications',
+    unreadCount: '/notifications/unread-count',
+    read: (id: string) => `/notifications/${id}/read`,
+    unread: (id: string) => `/notifications/${id}/unread`,
+    readAll: '/notifications/read-all',
+    delete: (id: string) => `/notifications/${id}`,
+    clearAll: '/notifications',
+  },
 } as const
 
 export type ApiRoutes = typeof apiRoutes
