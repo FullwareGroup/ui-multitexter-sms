@@ -114,7 +114,7 @@
         tabindex="-1"
         :aria-labelledby="label ? labelId : undefined"
         :class="[
-          'relative min-h-0 flex-1 overflow-y-auto overscroll-contain',
+          'relative min-h-0 flex-auto overflow-y-auto overscroll-contain',
           items.length > 0 && 'py-1',
         ]"
       >
