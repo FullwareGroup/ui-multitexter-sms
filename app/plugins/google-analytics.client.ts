@@ -1,6 +1,7 @@
 declare global {
   interface Window {
     dataLayer: unknown[]
+    [key: `ga-disable-${string}`]: boolean
   }
 }
 
@@ -9,7 +10,11 @@ const LIVE_HOST = 'www.multitexter.com'
 export default defineNuxtPlugin((nuxtApp) => {
   const id = useRuntimeConfig().public.GA_ID
   const router = useRouter()
-  const tracking = Boolean(id) && window.location.hostname === LIVE_HOST
+  const consent = useCookieConsent()
+  const tracking =
+    Boolean(id) &&
+    window.location.hostname === LIVE_HOST &&
+    consent.value !== 'declined'
 
   window.dataLayer = window.dataLayer || []
   const gtag: (...args: unknown[]) => void = function () {
@@ -45,6 +50,11 @@ export default defineNuxtPlugin((nuxtApp) => {
   if (tracking) {
     gtag('js', new Date())
     gtag('config', id, { send_page_view: false })
+
+    // Google's opt-out flag; later visits skip loading GA altogether
+    watch(consent, (value) => {
+      window[`ga-disable-${id}`] = value === 'declined'
+    })
   }
 
   onNuxtReady(() => {
