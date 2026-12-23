@@ -39,8 +39,7 @@
       <UiSelect
         v-model="proofType"
         name="proofType"
-        label="Supporting document"
-        placeholder="Choose a document type"
+        label="Supporting document (optional)"
         :options="proofOptions"
         :error="errors.proofType"
         class="sm:col-span-2"
@@ -160,9 +159,10 @@ const proofLabel = (type: string) =>
   PROOF_LABELS[type] ??
   type.replace(/_/g, ' ').replace(/^./, (char) => char.toUpperCase())
 
-const proofOptions = computed(() =>
-  props.proofTypes.map((type) => ({ value: type, label: proofLabel(type) })),
-)
+const proofOptions = computed(() => [
+  { value: '', label: 'None' },
+  ...props.proofTypes.map((type) => ({ value: type, label: proofLabel(type) })),
+])
 
 const copy = isEdit
   ? {
@@ -224,7 +224,13 @@ const schema = Yup.object({
     'Use between 5 and 500 characters',
     lengthBetween(5, 500),
   ),
-  proofType: requiredText('Choose a document type'),
+  proofType: Yup.string()
+    .trim()
+    .test(
+      'required',
+      'Choose a document type',
+      (value, context) => !!value || isEdit || !context.parent.proofDocument,
+    ),
   ninDocument: documentSchema().test(
     'required',
     'Upload your NIN slip',
@@ -233,7 +239,7 @@ const schema = Yup.object({
   proofDocument: documentSchema().test(
     'required',
     'Upload the document you chose',
-    (value, context) => !!value || (isEdit && !context.parent.proofType),
+    (value, context) => !!value || !context.parent.proofType,
   ),
   additionalInformation: Yup.string()
     .trim()
