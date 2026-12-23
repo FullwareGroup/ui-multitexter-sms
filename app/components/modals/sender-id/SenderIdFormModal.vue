@@ -49,12 +49,24 @@
         placeholder="RC1234567"
         :error="errors.cacNumber"
       />
-      <UiInput
+      <UiSelect
         v-model="businessNature"
         name="businessNature"
         label="Nature of business"
-        placeholder="Retail"
+        placeholder="Choose a sector"
+        search-placeholder="Search sectors…"
+        searchable
+        :options="sectorOptions"
         :error="errors.businessNature"
+      />
+      <UiInput
+        v-if="businessNature === OTHER"
+        v-model="otherBusinessNature"
+        name="otherBusinessNature"
+        label="Your sector"
+        placeholder="Fashion design"
+        :error="errors.otherBusinessNature"
+        class="sm:col-span-2"
       />
       <UiTextarea
         v-model="serviceDescription"
@@ -151,6 +163,37 @@ import type { SenderId } from '@/types/sender-id'
 const MAX_FILE_SIZE = 5 * 1024 * 1024
 const DOCUMENT_ACCEPT = '.pdf,.jpg,.jpeg,.png'
 const DOCUMENT_DESCRIPTION = 'PDF, JPG or PNG, up to 5MB'
+const OTHER = 'Other'
+
+const SECTORS = [
+  'Agriculture',
+  'Banking & finance',
+  'Betting & gaming',
+  'Education',
+  'Energy, oil & gas',
+  'Fintech & payments',
+  'Food & hospitality',
+  'Government',
+  'Healthcare',
+  'Insurance',
+  'Lending & microfinance',
+  'Logistics & transport',
+  'Manufacturing',
+  'Media & entertainment',
+  'Non-profit & NGO',
+  'Professional services',
+  'Real estate & construction',
+  'Religious organisation',
+  'Retail & e-commerce',
+  'Technology',
+  'Telecoms',
+  'Travel & tourism',
+]
+
+const sectorOptions = [...SECTORS, OTHER].map((sector) => ({
+  value: sector,
+  label: sector,
+}))
 
 const props = defineProps<{
   senderId?: SenderId | null
@@ -187,9 +230,14 @@ const schema = Yup.object({
     .max(11, 'Use 11 characters or fewer'),
   companyName: Yup.string().trim().required('Enter your company name'),
   cacNumber: Yup.string().trim().required('Enter your CAC number'),
-  businessNature: Yup.string()
+  businessNature: Yup.string().required('Choose your business sector'),
+  otherBusinessNature: Yup.string()
     .trim()
-    .required('Tell us what your business does'),
+    .test(
+      'required',
+      'Tell us what your business does',
+      (value, context) => !!value || context.parent.businessNature !== OTHER,
+    ),
   serviceDescription: Yup.string()
     .trim()
     .required('Describe the service you offer'),
@@ -202,16 +250,23 @@ const schema = Yup.object({
   licenceDoc: documentSchema(),
 })
 
-const toValues = () => ({
-  senderName: props.senderId?.sender ?? '',
-  companyName: props.senderId?.company_name ?? '',
-  cacNumber: props.senderId?.cac_number ?? '',
-  businessNature: props.senderId?.business_nature ?? '',
-  serviceDescription: props.senderId?.service_description ?? '',
-  sampleMessage: props.senderId?.sample_message ?? '',
-  cacDoc: null as File | null,
-  licenceDoc: null as File | null,
-})
+const toValues = () => {
+  const nature = props.senderId?.business_nature?.trim() ?? ''
+  const sector = SECTORS.find(
+    (name) => name.toLowerCase() === nature.toLowerCase(),
+  )
+  return {
+    senderName: props.senderId?.sender ?? '',
+    companyName: props.senderId?.company_name ?? '',
+    cacNumber: props.senderId?.cac_number ?? '',
+    businessNature: sector ?? (nature ? OTHER : ''),
+    otherBusinessNature: sector ? '' : nature,
+    serviceDescription: props.senderId?.service_description ?? '',
+    sampleMessage: props.senderId?.sample_message ?? '',
+    cacDoc: null as File | null,
+    licenceDoc: null as File | null,
+  }
+}
 
 const { errors, handleSubmit, meta, resetForm } = useForm({
   validationSchema: schema,
@@ -221,6 +276,7 @@ const { value: senderName } = useField<string>('senderName')
 const { value: companyName } = useField<string>('companyName')
 const { value: cacNumber } = useField<string>('cacNumber')
 const { value: businessNature } = useField<string>('businessNature')
+const { value: otherBusinessNature } = useField<string>('otherBusinessNature')
 const { value: serviceDescription } = useField<string>('serviceDescription')
 const { value: sampleMessage } = useField<string>('sampleMessage')
 const { value: cacDoc } = useField<File | null>('cacDoc')
@@ -284,7 +340,12 @@ const onSubmit = handleSubmit(async (values) => {
   formData.append('company_name', values.companyName.trim())
   formData.append('cac_number', values.cacNumber.trim())
   if (values.cacDoc) formData.append('cac_doc', values.cacDoc)
-  formData.append('business_nature', values.businessNature.trim())
+  formData.append(
+    'business_nature',
+    values.businessNature === OTHER
+      ? values.otherBusinessNature.trim()
+      : values.businessNature,
+  )
   formData.append('service_description', values.serviceDescription.trim())
   formData.append('sample_message', values.sampleMessage.trim())
   if (values.licenceDoc) formData.append('licence_doc', values.licenceDoc)
