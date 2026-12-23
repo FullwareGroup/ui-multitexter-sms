@@ -31,7 +31,7 @@
           class="text-muted-foreground mt-6 max-w-xl text-base leading-relaxed sm:text-lg"
         >
           Reach thousands of people on any network in Nigeria with one click, at
-          4 unit per SMS, with instant delivery reports.
+          4 units per SMS, with instant delivery reports.
         </p>
 
         <div class="mt-8">
