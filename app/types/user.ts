@@ -90,3 +90,11 @@ export interface ReactivateAccountRes {
   status: number
   msg: string
 }
+export interface RotateApiKeyReq {
+  current_password: string
+}
+export interface RotateApiKeyRes {
+  status: number
+  msg: string
+  api_token?: string
+}

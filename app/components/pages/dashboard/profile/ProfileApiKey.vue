@@ -1,18 +1,23 @@
 <template>
   <section class="border-border bg-surface rounded-2xl border p-6">
-    <div class="flex items-start gap-3">
-      <span
-        class="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl"
-      >
-        <CodeXmlIcon class="size-5" />
-      </span>
-      <div>
-        <h2 class="font-semibold">API key</h2>
-        <p class="text-muted-foreground mt-1 max-w-md text-sm">
-          Use this key to send messages from your own apps through the
-          Multitexter API. Keep it private, like a password.
-        </p>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-start gap-3">
+        <span
+          class="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-xl"
+        >
+          <CodeXmlIcon class="size-5" />
+        </span>
+        <div>
+          <h2 class="font-semibold">API key</h2>
+          <p class="text-muted-foreground mt-1 max-w-md text-sm">
+            Use this key to send messages from your own apps through the
+            Multitexter API. Keep it private, like a password.
+          </p>
+        </div>
       </div>
+      <UiButton variant="outline" radius="lg" @click="rotating = true">
+        Rotate key
+      </UiButton>
     </div>
 
     <UiInput
@@ -39,6 +44,8 @@
         </button>
       </template>
     </UiInput>
+
+    <RotateApiKeyModal v-model:open="rotating" />
   </section>
 </template>
 
@@ -48,6 +55,8 @@ import { CheckIcon, CodeXmlIcon, CopyIcon } from '@lucide/vue'
 const { user } = storeToRefs(useUserStore())
 
 const { copy, copied } = useClipboard({ copiedDuring: 2000, legacy: true })
+
+const rotating = ref(false)
 
 const apiKey = computed(() => user.value?.api_token ?? '')
 </script>

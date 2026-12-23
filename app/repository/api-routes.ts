@@ -25,6 +25,7 @@ export const apiRoutes = {
     password: '/change-password',
     deleteAccount: '/delete-account',
     reactivateAccount: '/reactivate-account',
+    rotateApiKey: '/rotate-api-key',
   },
   contact: {
     contactSales: '/contact-sales',
