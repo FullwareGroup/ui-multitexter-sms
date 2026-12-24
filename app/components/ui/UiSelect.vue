@@ -31,6 +31,7 @@
       :aria-required="required || undefined"
       :aria-invalid="error ? true : undefined"
       :aria-describedby="message ? messageId : undefined"
+      @mousedown.prevent
       @click="toggle"
       @keydown="onKeydown"
       @keyup.space.prevent
@@ -369,9 +370,7 @@ function setQuery(value: string) {
 const onSearchInput = (event: Event) =>
   setQuery((event.target as HTMLInputElement).value)
 
-// Close when focus leaves the component. Moving between the trigger and the
-// search field (both inside it) keeps the list open.
-function onFocusout(event: FocusEvent) {
+const onFocusout = (event: FocusEvent) => {
   if (!rootEl.value?.contains(event.relatedTarget as Node | null)) {
     close(false)
   }
