@@ -9,6 +9,13 @@ export type KycAccountStatus =
 
 export interface KycSubmission {
   id: number
+  full_name: string
+  nin_number: string
+  nin_document_temporary_url: string | null
+  residential_address: string
+  proof_type: string | null
+  proof_document_temporary_url: string | null
+  additional_information: string | null
   status: string
   rejection_reason: string | null
   submitted_at: string

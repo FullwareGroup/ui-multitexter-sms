@@ -26,6 +26,7 @@
             v-if="formMode"
             :key="formMode"
             :mode="formMode"
+            :submission="formMode === 'edit' ? kyc.submission : null"
             :proof-types="kyc.accepted_proof_types"
             @saved="fetchStatus"
             @stale="onStale"
@@ -85,7 +86,15 @@ const onStale = async (msg: string) => {
   if (formMode.value !== before) $toast.error(msg)
 }
 
-onMounted(fetchStatus)
+// Document links expire after an hour
+let timer: ReturnType<typeof setInterval> | undefined
+
+onMounted(() => {
+  fetchStatus()
+  timer = setInterval(fetchStatus, 50 * 60_000)
+})
+
+onBeforeUnmount(() => clearInterval(timer))
 
 definePageMeta({
   layout: 'dashboard',
