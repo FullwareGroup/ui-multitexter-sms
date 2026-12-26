@@ -13,15 +13,8 @@
       class="wrapper relative grid items-center gap-12 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-24 xl:gap-20"
     >
       <div>
-        <p
-          class="border-border bg-surface/60 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur"
-        >
-          <span class="size-1.5 shrink-0 rounded-full bg-emerald-500" />
-          Welcome to MultiTexter Bulk SMS
-        </p>
-
         <h1
-          class="mt-6 text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl xl:text-6xl"
+          class="text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl xl:text-6xl"
         >
           Send Bulk SMS.
           <span class="text-primary block">Save time, save money.</span>
