@@ -40,7 +40,7 @@ export interface User {
 
 export interface UserDetail {
   activated: number
-  balance: string
+  balance: number
   bundle: {
     bundlebalance: number
     expire: boolean
