@@ -36,7 +36,7 @@
             class="bg-surface border-border hover:border-primary/40 flex gap-4 rounded-xl border p-5 transition-colors ease-in"
           >
             <span
-              class="bg-primary text-dark-blue flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold"
+              class="bg-primary dark:text-dark-blue flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
             >
               {{ String(index + 1).padStart(2, '0') }}
             </span>

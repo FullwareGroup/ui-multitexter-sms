@@ -1,16 +1,12 @@
 <template>
-  <section class="relative overflow-hidden py-16 lg:py-24">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--color-muted-foreground)_1px,transparent_1px)] mask-[linear-gradient(to_bottom,black,transparent)] bg-size-[24px_24px] opacity-25"
-    />
+  <section class="relative overflow-hidden pt-15">
     <div
       aria-hidden="true"
       class="bg-primary/15 pointer-events-none absolute -top-56 -right-32 size-144 rounded-full blur-3xl"
     />
 
     <div
-      class="wrapper relative grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_28rem] xl:grid-cols-[minmax(0,1fr)_32rem] xl:gap-20"
+      class="wrapper relative grid items-center gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_28rem] lg:py-24 xl:grid-cols-[minmax(0,1fr)_32rem] xl:gap-20"
     >
       <div>
         <p
@@ -47,7 +43,7 @@
         >
           <NuxtLink
             to="/signup"
-            class="bg-primary text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 flex h-11 items-center rounded-lg px-6 text-sm font-semibold transition-colors ease-in outline-none focus-visible:ring-3"
+            class="bg-primary dark:text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 flex h-11 items-center rounded-lg px-6 text-sm font-semibold text-white transition-colors ease-in outline-none focus-visible:ring-3"
           >
             Explore Our Platform
           </NuxtLink>

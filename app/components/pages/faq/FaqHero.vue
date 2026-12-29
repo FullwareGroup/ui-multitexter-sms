@@ -1,9 +1,5 @@
 <template>
-  <section class="border-border relative overflow-hidden border-b">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--color-muted-foreground)_1px,transparent_1px)] mask-[linear-gradient(to_bottom,black,transparent)] bg-size-[24px_24px] opacity-25"
-    />
+  <section class="border-border relative overflow-hidden border-b pt-15">
     <div
       aria-hidden="true"
       class="bg-primary/15 pointer-events-none absolute -top-56 -right-32 size-144 rounded-full blur-3xl"
@@ -45,7 +41,7 @@
               class="border-border bg-surface/70 text-muted-foreground hover:border-primary/40 hover:text-foreground focus-visible:ring-primary/35 inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm font-medium backdrop-blur-sm transition-colors ease-in outline-none focus-visible:ring-3"
             >
               {{ category.label }}
-              <span class="text-primary/70 tabular-nums">
+              <span class="text-primary tabular-nums">
                 {{ category.faqs.length }}
               </span>
             </a>

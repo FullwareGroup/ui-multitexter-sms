@@ -270,7 +270,7 @@
             >
               <a
                 href="mailto:info@multitexter.com"
-                class="bg-primary text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 inline-flex h-11 items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors ease-in outline-none focus-visible:ring-3"
+                class="bg-primary dark:text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 inline-flex h-11 items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold text-white transition-colors ease-in outline-none focus-visible:ring-3"
               >
                 <Mail class="size-4" />
                 info@multitexter.com

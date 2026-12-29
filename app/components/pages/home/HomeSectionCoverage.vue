@@ -29,7 +29,7 @@
         <div v-motion-fade-visible-once :delay="450" class="mt-8">
           <NuxtLink
             to="/sms-coverage"
-            class="bg-primary text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 inline-flex h-12 items-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors ease-in outline-none focus-visible:ring-3"
+            class="bg-primary dark:text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 inline-flex h-12 items-center gap-2 rounded-lg px-6 text-sm font-semibold text-white transition-colors ease-in outline-none focus-visible:ring-3"
           >
             View Our Coverage
             <ArrowRight class="size-4" />
@@ -40,7 +40,7 @@
       <div
         v-motion-slide-visible-once-bottom
         :delay="200"
-        class="bg-ink border-border relative aspect-4/3 overflow-hidden rounded-xl border shadow-2xl shadow-black/40"
+        class="border-border relative aspect-4/3 overflow-hidden rounded-xl border bg-[#151513] shadow-2xl shadow-black/15 dark:shadow-black/40"
       >
         <EarthCoverage class="absolute inset-0 size-full" />
         <ul

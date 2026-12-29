@@ -65,7 +65,7 @@
           </p>
           <NuxtLink
             to="/"
-            class="bg-primary text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 mt-8 flex h-11 items-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors ease-in outline-none focus-visible:ring-3"
+            class="bg-primary dark:text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 mt-8 flex h-11 items-center gap-2 rounded-lg px-6 text-sm font-semibold text-white transition-colors ease-in outline-none focus-visible:ring-3"
           >
             <House class="size-4" />
             Back to home

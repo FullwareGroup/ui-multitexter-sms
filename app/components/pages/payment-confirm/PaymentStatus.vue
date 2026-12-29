@@ -62,7 +62,7 @@
         <span
           :key="status"
           :class="[
-            'bg-surface border-border relative flex size-16 items-center justify-center rounded-2xl border shadow-lg shadow-black/30',
+            'bg-surface border-border relative flex size-16 items-center justify-center rounded-2xl border shadow-lg shadow-black/10 dark:shadow-black/30',
             iconColor,
           ]"
         >
