@@ -1,10 +1,6 @@
 <template>
   <NuxtLayout>
-    <section class="relative isolate overflow-hidden">
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(var(--color-muted-foreground)_1px,transparent_1px)] mask-[radial-gradient(ellipse_at_center,black,transparent_70%)] bg-size-[24px_24px] opacity-25"
-      />
+    <section class="relative isolate overflow-hidden pt-15">
       <div
         aria-hidden="true"
         class="bg-primary/15 pointer-events-none absolute top-1/2 left-1/2 -z-10 size-120 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
@@ -54,7 +50,7 @@
         >
           <button
             type="button"
-            class="bg-primary text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 flex h-11 cursor-pointer items-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors ease-in outline-none focus-visible:ring-3"
+            class="bg-primary dark:text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 flex h-11 cursor-pointer items-center gap-2 rounded-lg px-6 text-sm font-semibold text-white transition-colors ease-in outline-none focus-visible:ring-3"
             @click="clearError({ redirect: '/' })"
           >
             <House class="size-4" />

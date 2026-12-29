@@ -24,7 +24,7 @@
         class="bg-ink relative flex size-full items-center justify-center"
       >
         <div
-          class="absolute inset-0 bg-[radial-gradient(var(--color-sand)_1px,transparent_1px)] bg-size-[20px_20px] opacity-15"
+          class="absolute inset-0 bg-[radial-gradient(var(--color-foreground)_1px,transparent_1px)] bg-size-[20px_20px] opacity-15"
         />
         <div
           :class="[

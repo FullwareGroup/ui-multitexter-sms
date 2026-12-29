@@ -9,7 +9,7 @@ import type { Container, Declaration, Root } from 'postcss'
 const COLOR_MIX_SUPPORTS =
   /^\(\s*color\s*:\s*color-mix\(\s*in\s+lab\s*,\s*red\s*,\s*red\s*\)\s*\)$/
 const TOKEN_MIX =
-  /^color-mix\(\s*in\s+oklab\s*,\s*var\(--color-([\w-]+)\)\s*([\d.]+)%\s*,\s*transparent\s*\)$/
+  /^color-mix\(\s*in\s+oklab\s*,\s*var\(--((?:text-)?color-[\w-]+)\)\s*([\d.]+)%\s*,\s*transparent\s*\)$/
 
 function toChannels(value: string): [string, number] | null {
   const hex = value.match(/^#([\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i)?.[1]
@@ -32,8 +32,8 @@ function toChannels(value: string): [string, number] | null {
 
 function addChannelVariables(root: Root) {
   const declarations = new Map<string, Declaration[]>()
-  root.walkDecls(/^--color-/, (decl) => {
-    const token = decl.prop.slice('--color-'.length)
+  root.walkDecls(/^--(?:text-)?color-/, (decl) => {
+    const token = decl.prop.slice('--'.length)
     declarations.set(token, [...(declarations.get(token) ?? []), decl])
   })
 

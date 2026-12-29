@@ -73,7 +73,7 @@
       <NuxtLink
         v-if="isLoggedIn"
         to="/dashboard/compose-sms"
-        class="bg-primary text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 flex h-12 items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors ease-in outline-none focus-visible:ring-3 sm:flex-1"
+        class="bg-primary dark:text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 flex h-12 items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold text-white transition-colors ease-in outline-none focus-visible:ring-3 sm:flex-1"
         @click="carryOver"
       >
         Continue to compose
@@ -82,7 +82,7 @@
       <template v-else>
         <NuxtLink
           to="/signup"
-          class="bg-primary text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 flex h-12 items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors ease-in outline-none focus-visible:ring-3 sm:flex-1"
+          class="bg-primary dark:text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 flex h-12 items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold text-white transition-colors ease-in outline-none focus-visible:ring-3 sm:flex-1"
         >
           Sign up to send
           <ArrowRight class="size-4" />

@@ -31,6 +31,7 @@
   --color-emerald-400: #34d399;
   --color-emerald-500: #10b981;
   --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
   --color-amber-400: #fbbf24;
   --color-amber-500: #f59e0b;
   --color-amber-600: #d97706;
@@ -43,10 +44,15 @@
 /* 2. Blog post body (`.post-content` in pages/blog/[slug].vue)
    That page fades three prose colours with color-mix(), so older browsers
    show them at full strength. These are the same fades of the brand theme's
-   sand foreground (#d8cbb3), which the blog always uses. `.theme-brand`
-   lifts the selector above the page's scoped rule. */
+   foreground: charcoal (#1e1e1c) in light mode, sand (#d8cbb3) in dark.
+   `.theme-brand` lifts the selector above the page's scoped rule. */
 @supports not (color: color-mix(in lab, red, red)) {
   .theme-brand .prose.post-content {
+    --tw-prose-body: rgb(30 30 28 / 82%);
+    --tw-prose-bullets: rgb(30 30 28 / 35%);
+    --tw-prose-pre-code: rgb(30 30 28 / 85%);
+  }
+  .dark .theme-brand .prose.post-content {
     --tw-prose-body: rgb(216 203 179 / 82%);
     --tw-prose-bullets: rgb(216 203 179 / 35%);
     --tw-prose-pre-code: rgb(216 203 179 / 85%);

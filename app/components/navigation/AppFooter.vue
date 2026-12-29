@@ -1,10 +1,5 @@
 <template>
   <footer class="border-border relative isolate overflow-hidden border-t">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle,rgb(216_203_179/0.14)_1px,transparent_1.5px)] bg-size-[20px_20px]"
-    />
-
     <div class="wrapper pt-16 pb-14">
       <div
         class="grid grid-cols-1 gap-x-10 gap-y-12 pb-12 sm:grid-cols-2 lg:grid-cols-[3fr_2fr_2fr_3fr]"
@@ -26,7 +21,7 @@
             First of all, you need to
             <NuxtLink
               to="/signup"
-              class="text-primary font-medium hover:text-sky-300"
+              class="text-primary hover:text-foreground font-medium dark:hover:text-sky-300"
             >
               register here
             </NuxtLink>
@@ -71,7 +66,7 @@
           </address>
           <a
             href="mailto:info@multitexter.com"
-            class="text-primary mt-3 block text-sm hover:text-sky-300"
+            class="text-primary hover:text-foreground mt-3 block text-sm dark:hover:text-sky-300"
           >
             info@multitexter.com
           </a>
@@ -79,9 +74,11 @@
             href="https://wa.me/message/PJUJOJ53SPARE1"
             target="_blank"
             rel="noopener"
-            class="mt-5 flex items-center gap-3 text-xs font-semibold text-emerald-400 hover:text-emerald-300"
+            class="mt-5 flex items-center gap-3 text-xs font-semibold text-emerald-700 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300"
           >
-            <span class="ml-1 size-2 shrink-0 rounded-full bg-emerald-400" />
+            <span
+              class="ml-1 size-2 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400"
+            />
             Chat on WhatsApp
           </a>
         </div>
