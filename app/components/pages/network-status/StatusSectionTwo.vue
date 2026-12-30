@@ -43,7 +43,7 @@
               />
               {{ option.label }}
               <span
-                class="text-muted-foreground group-has-checked:text-primary/70 tabular-nums"
+                class="text-muted-foreground group-has-checked:text-primary tabular-nums"
               >
                 {{ option.count }}
               </span>

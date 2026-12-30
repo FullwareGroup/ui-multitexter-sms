@@ -95,15 +95,6 @@ export interface MessageDeleteRes {
   msg: string
 }
 
-export interface VerifiedSender {
-  sender: string
-}
-
-export interface VerifiedSenderRes {
-  data: VerifiedSender[]
-  status: number
-}
-
 export interface SMSStatus {
   comment: string
   country_code: string

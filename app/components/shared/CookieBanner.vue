@@ -7,7 +7,7 @@
     leave-to-class="translate-y-4 opacity-0"
   >
     <section
-      v-if="!acknowledged && !isHidden"
+      v-if="!consent && !isHidden"
       aria-labelledby="cookie-notice-title"
       class="theme-brand bg-surface border-border text-foreground fixed inset-x-4 bottom-24 z-40 rounded-2xl border p-5 shadow-lg shadow-black/20 sm:right-24 sm:bottom-6 sm:left-auto sm:max-w-md"
     >
@@ -28,9 +28,17 @@
         </div>
       </div>
 
-      <div class="mt-4 flex justify-end">
-        <UiButton size="sm" radius="lg" @click="acknowledged = true">
-          Got it
+      <div class="mt-4 flex justify-end gap-2">
+        <UiButton
+          size="sm"
+          radius="lg"
+          variant="outline"
+          @click="consent = 'declined'"
+        >
+          Decline
+        </UiButton>
+        <UiButton size="sm" radius="lg" @click="consent = 'accepted'">
+          I accept
         </UiButton>
       </div>
     </section>
@@ -42,9 +50,7 @@ import { Cookie } from '@lucide/vue'
 
 const route = useRoute()
 
-const acknowledged = useLocalStorage('cookie-notice-acknowledged', false, {
-  writeDefaults: false,
-})
+const consent = useCookieConsent()
 
 const hiddenLayouts = ['dashboard', 'auth']
 

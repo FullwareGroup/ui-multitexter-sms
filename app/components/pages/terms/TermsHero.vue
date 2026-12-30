@@ -1,9 +1,5 @@
 <template>
-  <section class="border-border relative overflow-hidden border-b">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--color-muted-foreground)_1px,transparent_1px)] mask-[linear-gradient(to_bottom,black,transparent)] bg-size-[24px_24px] opacity-25"
-    />
+  <section class="border-border relative overflow-hidden border-b pt-15">
     <div
       aria-hidden="true"
       class="bg-primary/15 pointer-events-none absolute -top-56 -right-32 size-144 rounded-full blur-3xl"
@@ -28,8 +24,18 @@
         :delay="300"
         class="text-muted-foreground mt-6 max-w-2xl text-base leading-relaxed sm:text-lg"
       >
-        The rules for using MultiTexter BulkSMS and its services. Please read
-        them carefully before you register.
+        The rules for using Multitexter and its services. Please read them
+        carefully before you sign up.
+      </p>
+      <p
+        v-motion-fade-visible-once
+        :delay="400"
+        class="text-muted-foreground mt-8 text-sm"
+      >
+        Last updated
+        <time datetime="2026-12-17" class="text-foreground font-medium">
+          17 December 2026
+        </time>
       </p>
     </div>
   </section>

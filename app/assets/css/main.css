@@ -2,8 +2,7 @@
 
 @import 'tailwindcss';
 @import './legacy-browsers.css';
-/* The brand theme is a dark theme, so dark: styles apply inside it whatever the colour mode. */
-@custom-variant dark (&:where(.dark, .dark *, .theme-brand, .theme-brand *));
+@custom-variant dark (&:where(.dark, .dark *));
 @custom-variant brand (&:where(.theme-brand, .theme-brand *));
 
 @plugin 'tailwind-scrollbar' {
@@ -15,6 +14,8 @@
   --font-Geist: 'Geist', sans-serif;
 
   --color-primary: #0088cc;
+  /* Only for text-primary: #0088cc is too light to read as small text on the cream backgrounds. */
+  --text-color-primary: #005a88;
   --color-background: #ebe5d9;
   --color-surface: #f1ede4;
   --color-foreground: #0f0f0f;
@@ -45,6 +46,7 @@
   /* dark theme variable overrides here */
   .dark {
     --color-primary: #40c2f3;
+    --text-color-primary: #40c2f3;
     --color-background: #1e1e1c;
     --color-surface: #262624;
     --color-foreground: #ffffff;
@@ -52,22 +54,27 @@
     --color-border: rgb(216 203 179 / 0.12);
   }
 
-  /* Every page outside the dashboard: fixed charcoal and sand, whatever the color mode. */
+  /* Every page outside the dashboard: charcoal on sand in light mode, sand on charcoal in dark. */
   .theme-brand {
-    color-scheme: dark;
+    --color-foreground: #1e1e1c;
+    --color-muted-foreground: rgb(30 30 28 / 0.72);
+    --color-grey: #d8cbb3;
+    --color-ink: #e2d9c7;
+  }
+  .dark .theme-brand {
     --color-primary: #40c2f3;
     --color-background: #1e1e1c;
     --color-surface: #262624;
     --color-foreground: #d8cbb3;
     --color-muted-foreground: rgb(216 203 179 / 0.64);
     --color-border: rgb(216 203 179 / 0.12);
-    --color-grey: #d8cbb3;
-  }
-  html:has(.theme-brand) {
-    color-scheme: dark;
-    background-color: #1e1e1c;
+    --color-ink: #151513;
   }
   .theme-brand ::selection {
+    background-color: #1e1e1c;
+    color: #d8cbb3;
+  }
+  .dark .theme-brand ::selection {
     background-color: #d8cbb3;
     color: #1e1e1c;
   }
@@ -125,7 +132,7 @@
   color: var(--color-foreground) !important;
 }
 .mx-calendar-header .mx-calendar-header-label button:hover {
-  color: var(--color-primary) !important;
+  color: var(--text-color-primary) !important;
 }
 .mx-datepicker-main,
 .mx-date-time,
@@ -145,7 +152,7 @@ i {
   color: var(--color-white) !important;
 }
 .mx-table-date .today {
-  color: var(--color-primary) !important;
+  color: var(--text-color-primary) !important;
   font-weight: var(--font-weight-bold) !important;
 }
 .mx-calendar-content .cell:hover {
@@ -157,7 +164,7 @@ i {
   color: var(--color-sky-300) !important;
 }
 .mx-time-content .mx-time-item.active {
-  color: var(--color-primary) !important;
+  color: var(--text-color-primary) !important;
 }
 
 /* Active route styling */

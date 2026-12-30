@@ -10,6 +10,8 @@ import type {
   DeleteAccountReq,
   DeleteAccountRes,
   ReactivateAccountRes,
+  RotateApiKeyReq,
+  RotateApiKeyRes,
 } from '@/types/user'
 import type { LoginReq } from '@/types/auth'
 
@@ -36,4 +38,6 @@ export const userApi = (http: HttpClient) => ({
     http.post<ReactivateAccountRes>(apiRoutes.user.reactivateAccount, body, {
       skipLogoutOn401: true,
     }),
+  rotateApiKey: (body: RotateApiKeyReq) =>
+    http.post<RotateApiKeyRes>(apiRoutes.user.rotateApiKey, body),
 })

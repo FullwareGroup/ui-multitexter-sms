@@ -66,7 +66,7 @@
             >
               <NuxtLink
                 to="/contact-sales"
-                class="bg-primary text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 inline-flex h-12 items-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors ease-in outline-none focus-visible:ring-3"
+                class="bg-primary dark:text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 inline-flex h-12 items-center gap-2 rounded-lg px-6 text-sm font-semibold text-white transition-colors ease-in outline-none focus-visible:ring-3"
               >
                 Talk to sales
                 <ArrowRight class="size-4" />
@@ -94,7 +94,7 @@
             >
               <div
                 :class="[
-                  'border-border bg-surface/85 rounded-2xl border p-4 shadow-xl shadow-black/30 backdrop-blur',
+                  'border-border bg-surface/85 rounded-2xl border p-4 shadow-xl shadow-black/10 backdrop-blur dark:shadow-black/30',
                   index > 0 && 'origin-top scale-[0.96] opacity-70',
                 ]"
               >
@@ -131,7 +131,7 @@
             <p
               v-motion-pop-visible-once
               :delay="750"
-              class="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-400"
+              class="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400"
             >
               <CheckCheck class="size-3.5" />
               Delivered to a DND line in 2s

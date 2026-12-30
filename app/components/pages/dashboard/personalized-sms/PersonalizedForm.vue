@@ -80,7 +80,7 @@
         v-model="priorityRoute"
         name="priorityRoute"
         label="Use the priority route"
-        hint="Reaches MTN numbers on Do Not Disturb (DND). MTN messages cost 2 units per page."
+        hint="Reaches MTN numbers on Do Not Disturb (DND). MTN messages cost 4 units per page."
       />
     </div>
 
@@ -121,11 +121,7 @@ const emit = defineEmits<{ sent: [] }>()
 
 const { $toast } = useNuxtApp()
 const { fetchUserDetails } = useAuth()
-const { senderIds, fetchSenderIds } = useSenderIds()
-
-const senderOptions = computed(
-  () => senderIds.value?.map(({ sender }) => sender) ?? [],
-)
+const { senderIds, senderOptions, fetchSenderIds } = useSenderIds()
 
 const schema = Yup.object({
   senderName: Yup.string()

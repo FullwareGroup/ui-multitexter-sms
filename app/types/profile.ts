@@ -9,6 +9,10 @@ export interface Profile {
   other_number: string
   othername: string
   surname: string
+  terms_accepted: boolean
+  terms_accepted_at: string | null
+  promotional_consent: boolean
+  promotional_consent_at: string | null
 }
 
 export interface ProfileRes {
@@ -48,6 +52,7 @@ export interface UpdateProfileReq {
   gender: string
   displayname: string
   country: number
+  promotional_consent?: boolean
 }
 
 export interface UpdateProfileRes {
