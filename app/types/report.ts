@@ -43,6 +43,37 @@ export interface RequestReportRes {
   duplicate?: boolean
 }
 
+export interface ReportRequest {
+  id: number
+  status: ReportRequestState
+  downloadable: boolean
+  retain_file_until: string | null
+  comment: string | null
+  update_to_latest_count: number
+  update_to_latest_max_times: number
+  can_update_to_latest: boolean
+  filters: {
+    dlr_status: number
+    date_from: string | null
+    date_to: string | null
+    sender: string | null
+    mobile_number: string | null
+  }
+  created_at: string
+}
+
+export interface ReportRequestsRes {
+  msg: string
+  status: number
+  data: {
+    summary: Record<ReportRequestState | 'total', number>
+    requests: {
+      current_page: number
+      data: ReportRequest[]
+    }
+  }
+}
+
 export interface UpdateReportToLatestRes {
   msg: string
   status: number

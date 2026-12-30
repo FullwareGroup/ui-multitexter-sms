@@ -84,6 +84,8 @@ export const apiRoutes = {
     lists: (page: number) => `/message/report?page=${page}`,
     filter: (page: number) => `/message/report?page=${page}`,
     request: '/dlr-request',
+    requests: (page: number, perPage: number) =>
+      `/dlr-request?page=${page}&per_page=${perPage}`,
     download: (id: number) => `/dlr-request/${id}/download`,
     updateToLatest: (id: number) => `/dlr-request/${id}/update-to-latest`,
   },

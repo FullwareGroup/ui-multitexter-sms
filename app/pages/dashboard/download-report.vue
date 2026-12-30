@@ -8,7 +8,8 @@
         status if you need to.
       </p>
 
-      <ReportDownloadForm class="mt-6" />
+      <ReportDownloadForm class="mt-6" @requested="listing?.fetchRequests(1)" />
+      <ReportRequestListing ref="listing" class="mt-10" />
     </div>
   </div>
 </template>
@@ -18,6 +19,8 @@ definePageMeta({
   layout: 'dashboard',
   middleware: 'auth',
 })
+
+const listing = useTemplateRef('listing')
 
 useHead({
   title: 'Download Reports',

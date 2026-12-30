@@ -88,6 +88,10 @@ import { apiClient } from '@/repository/api'
 import type { SelectOption } from '@/components/ui/UiSelect.vue'
 import type { RequestReportRes } from '@/types/report'
 
+const emit = defineEmits<{
+  requested: []
+}>()
+
 const { $toast } = useNuxtApp()
 
 const statusOptions: SelectOption[] = [
@@ -145,12 +149,7 @@ const download = async (id: number) => {
     downloading.value = true
     errorMessage.value = ''
     const file = await apiClient.report.downloadReport(id)
-    const url = URL.createObjectURL(file)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = `delivery-report-${id}.csv`
-    link.click()
-    URL.revokeObjectURL(url)
+    saveFile(file, `delivery-report-${id}.csv`)
   } catch (err) {
     errorMessage.value = formatErrorResponse(err)
   } finally {
@@ -174,6 +173,7 @@ const onSubmit = handleSubmit(async (values) => {
     })
 
     if (response.status === 1) {
+      emit('requested')
       $toast.success(response.msg)
     } else if (response.status === 2) {
       errorMessage.value =
