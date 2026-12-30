@@ -3,8 +3,10 @@ import { apiRoutes } from '../api-routes'
 import type {
   DeliveryReportRes,
   FilterDeliveryReportReq,
-  DownloadReportReq,
-  DownloadReportRes,
+  RequestReportReq,
+  RequestReportRes,
+  ReportRequestsRes,
+  UpdateReportToLatestRes,
 } from '@/types/report'
 
 export const ReportApi = (http: HttpClient) => ({
@@ -18,11 +20,18 @@ export const ReportApi = (http: HttpClient) => ({
       sender: body.sender,
       startfrom: body.startDate,
     }),
-  downloadReport: (body: DownloadReportReq) =>
-    http.post<DownloadReportRes>(apiRoutes.report.download, {
+  requestReport: (body: RequestReportReq) =>
+    http.post<RequestReportRes>(apiRoutes.report.request, {
       startfrom: body.startDate,
-      endfrom: body.endDate,
+      endto: body.endDate,
       sender: body.senderName,
-      delivery_status: body.status,
+      mobile_number: body.recipients,
+      dlr_status: body.status,
     }),
+  fetchRequests: (page: number, perPage: number) =>
+    http.get<ReportRequestsRes>(apiRoutes.report.requests(page, perPage)),
+  downloadReport: (id: number) =>
+    http.get<Blob>(apiRoutes.report.download(id), { responseType: 'blob' }),
+  updateToLatest: (id: number) =>
+    http.post<UpdateReportToLatestRes>(apiRoutes.report.updateToLatest(id)),
 })

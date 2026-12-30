@@ -117,7 +117,7 @@ const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'One unit per SMS and no surprises. I top up by bank transfer and my units are ready before my next promo goes out.',
+      'Pretty affordable for the good service. I can recharge by bank transfer in 2 minutes with my units instantly added before my next SMS promo goes out.',
     name: 'Kelechi Eze',
     role: 'Owner, fashion store in Aba',
   },
