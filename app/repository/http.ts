@@ -8,6 +8,7 @@ export interface ApiOptions {
   headers?: Record<string, string>
   params?: Record<string, string>
   authorization?: string
+  responseType?: 'blob'
   /* Set on endpoints that check submitted credentials (login, password reset…):
     a 401 there means the credentials were rejected, not that the session expired. */
   skipLogoutOn401?: boolean
@@ -65,6 +66,10 @@ export class HttpClient {
       config.query = options.params
     }
 
+    if (options.responseType) {
+      config.responseType = options.responseType
+    }
+
     return config
   }
 
@@ -93,6 +98,10 @@ export class HttpClient {
       )) as FetchResponse<T>
     } catch (error: any) {
       this.handleRequestError(error, options)
+      // File downloads receive their JSON error body as a Blob too.
+      if (error?.response?._data instanceof Blob) {
+        error.response._data = JSON.parse(await error.response._data.text())
+      }
       throw error
     }
   }

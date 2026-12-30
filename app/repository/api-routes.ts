@@ -83,7 +83,9 @@ export const apiRoutes = {
   report: {
     lists: (page: number) => `/message/report?page=${page}`,
     filter: (page: number) => `/message/report?page=${page}`,
-    download: '/report/download',
+    request: '/dlr-request',
+    download: (id: number) => `/dlr-request/${id}/download`,
+    updateToLatest: (id: number) => `/dlr-request/${id}/update-to-latest`,
   },
   message: {
     senderId: '/verified-sender',

@@ -41,16 +41,40 @@
         label="Status"
         :options="statusOptions"
       />
+      <UiInput
+        v-model="recipients"
+        name="recipients"
+        label="Recipients (optional)"
+        placeholder="e.g. 08012345678, 08098765432"
+        hint="Separate multiple numbers with commas."
+        class="sm:col-span-2"
+        :error="errors.recipients"
+      />
     </div>
 
     <UiFormError v-if="errorMessage" :message="errorMessage" />
 
-    <div class="mt-6 flex justify-end">
-      <UiButton type="submit" radius="lg" :loading="loading">
+    <div
+      v-if="readyReportId"
+      class="border-border mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4"
+    >
+      <p class="text-sm">This report is already ready for download.</p>
+      <UiButton
+        variant="outline"
+        radius="lg"
+        :loading="downloading"
+        @click="download(readyReportId)"
+      >
         <template #leading>
           <DownloadIcon class="size-4" />
         </template>
-        Download report
+        Download CSV
+      </UiButton>
+    </div>
+
+    <div class="mt-6 flex justify-end">
+      <UiButton type="submit" radius="lg" :loading="loading">
+        Request report
       </UiButton>
     </div>
   </form>
@@ -60,10 +84,9 @@
 import * as Yup from 'yup'
 import { useField, useForm } from 'vee-validate'
 import { DownloadIcon } from '@lucide/vue'
-import type { Column } from 'write-excel-file/browser'
 import { apiClient } from '@/repository/api'
 import type { SelectOption } from '@/components/ui/UiSelect.vue'
-import type { DownloadReport } from '@/types/report'
+import type { RequestReportRes } from '@/types/report'
 
 const { $toast } = useNuxtApp()
 
@@ -74,24 +97,6 @@ const statusOptions: SelectOption[] = [
   { value: '18', label: 'DeliveredPP' },
 ]
 
-const text = (value: unknown) => (value == null ? '' : String(value))
-
-const columns: (Column<DownloadReport> & { header: string })[] = [
-  { header: 'Id', width: 24, cell: (r) => text(r.remotemsgid) },
-  { header: 'Recipient', width: 16, cell: (r) => text(r.recipient) },
-  { header: 'Message', width: 60, cell: (r) => text(r.content) },
-  { header: 'Type', width: 10, cell: (r) => text(r.type) },
-  {
-    header: 'Length',
-    width: 8,
-    cell: (r) => ({ value: Number(r.length) || 0, type: Number }),
-  },
-  { header: 'Sender Name', width: 16, cell: (r) => text(r.sender_name) },
-  { header: 'Country', width: 14, cell: (r) => text(r.country) },
-  { header: 'Status', width: 14, cell: (r) => text(r.status) },
-  { header: 'Date Sent', width: 20, cell: (r) => text(r.dispatchtime) },
-]
-
 const today = new Date(new Date().setHours(0, 0, 0, 0))
 const toDate = (value: string) => new Date(`${value}T00:00`)
 
@@ -99,24 +104,35 @@ const schema = Yup.object({
   startDate: Yup.string().required('Pick a start date'),
   endDate: Yup.string().required('Pick an end date'),
   senderName: Yup.string().trim(),
+  recipients: Yup.string().trim(),
   status: Yup.string(),
 })
 
-const { errors, handleSubmit } = useForm({
+const {
+  errors,
+  values: form,
+  handleSubmit,
+} = useForm({
   validationSchema: schema,
   initialValues: {
     startDate: '',
     endDate: '',
     senderName: '',
+    recipients: '',
     status: '',
   },
 })
 const { value: startDate } = useField<string>('startDate')
 const { value: endDate } = useField<string>('endDate')
 const { value: senderName } = useField<string>('senderName')
+const { value: recipients } = useField<string>('recipients')
 const { value: status } = useField<string>('status')
 const loading = ref(false)
+const downloading = ref(false)
 const errorMessage = ref('')
+const readyReportId = ref<number | null>(null)
+
+watch(form, () => (readyReportId.value = null))
 
 const isUnavailableStart = (date: Date) =>
   date > today || (!!endDate.value && date > toDate(endDate.value))
@@ -124,50 +140,57 @@ const isUnavailableStart = (date: Date) =>
 const isUnavailableEnd = (date: Date) =>
   date > today || (!!startDate.value && date < toDate(startDate.value))
 
-const saveSpreadsheet = async (
-  reports: DownloadReport[],
-  from: string,
-  to: string,
-) => {
-  const { default: writeXlsxFile } = await import('write-excel-file/browser')
-  await writeXlsxFile(reports, {
-    sheet: 'Delivery report',
-    stickyRowsCount: 1,
-    columns: columns.map((column) => ({
-      ...column,
-      header: { value: column.header, fontWeight: 'bold' as const },
-    })),
-  }).toFile(`delivery-report-${from}-to-${to}.xlsx`)
+const download = async (id: number) => {
+  try {
+    downloading.value = true
+    errorMessage.value = ''
+    const file = await apiClient.report.downloadReport(id)
+    const url = URL.createObjectURL(file)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `delivery-report-${id}.csv`
+    link.click()
+    URL.revokeObjectURL(url)
+  } catch (err) {
+    errorMessage.value = formatErrorResponse(err)
+  } finally {
+    downloading.value = false
+  }
 }
 
 const onSubmit = handleSubmit(async (values) => {
   try {
     loading.value = true
     errorMessage.value = ''
-    const response = await apiClient.report.downloadReport({
+    readyReportId.value = null
+    const response = await apiClient.report.requestReport({
       startDate: values.startDate,
       endDate: values.endDate,
       senderName: values.senderName?.trim() ?? '',
-      status: values.status ?? '',
+      recipients: splitRecipients(values.recipients)
+        .map(formatPhoneNumber)
+        .join(','),
+      status: Number(values.status) || 0,
     })
 
     if (response.status === 1) {
-      const reports = Array.isArray(response.data) ? response.data : []
-      if (!reports.length) {
-        errorMessage.value =
-          'No messages were sent in this period. Try a wider date range or fewer filters.'
-        return
-      }
-      await saveSpreadsheet(reports, values.startDate, values.endDate)
-      $toast.success('Your report has been downloaded.')
-    } else if (response.status === 0 || response.status === 2) {
-      $toast.info(response.msg)
+      $toast.success(response.msg)
+    } else if (response.status === 2) {
+      errorMessage.value =
+        'No messages were sent in this period. Try a wider date range or fewer filters.'
     } else {
       errorMessage.value =
-        response.msg || "We couldn't prepare your report. Please try again."
+        response.msg || "We couldn't request your report. Please try again."
     }
-  } catch (err) {
-    errorMessage.value = formatErrorResponse(err)
+  } catch (err: any) {
+    const existing: RequestReportRes | undefined = err?.response?._data
+    if (!existing?.duplicate) {
+      errorMessage.value = formatErrorResponse(err)
+    } else if (existing.state === 'ready_to_download') {
+      readyReportId.value = existing.request_id ?? null
+    } else {
+      $toast.info(existing.msg)
+    }
   } finally {
     loading.value = false
   }
