@@ -24,27 +24,58 @@ export interface FilterDeliveryReportReq {
   page?: number
 }
 
-export interface DownloadReport {
-  content: string
-  country: string
-  dispatchtime: string
-  length: number
-  recipient: string
-  remotemsgid: string
-  sender_name: string
-  status: string
-  type: string
-}
+export type ReportRequestState =
+  'pending' | 'processing' | 'ready_to_download' | 'failed'
 
-export interface DownloadReportReq {
+export interface RequestReportReq {
   startDate: string
   endDate: string
   senderName?: string
-  status?: string
+  recipients?: string
+  status?: number
 }
 
-export interface DownloadReportRes {
-  data: DownloadReport[]
-  status: number
+export interface RequestReportRes {
   msg: string
+  status: number
+  request_id?: number
+  state?: ReportRequestState
+  duplicate?: boolean
+}
+
+export interface ReportRequest {
+  id: number
+  status: ReportRequestState
+  downloadable: boolean
+  retain_file_until: string | null
+  comment: string | null
+  update_to_latest_count: number
+  update_to_latest_max_times: number
+  can_update_to_latest: boolean
+  filters: {
+    dlr_status: number
+    date_from: string | null
+    date_to: string | null
+    sender: string | null
+    mobile_number: string | null
+  }
+  created_at: string
+}
+
+export interface ReportRequestsRes {
+  msg: string
+  status: number
+  data: {
+    summary: Record<ReportRequestState | 'total', number>
+    requests: {
+      current_page: number
+      data: ReportRequest[]
+    }
+  }
+}
+
+export interface UpdateReportToLatestRes {
+  msg: string
+  status: number
+  state?: ReportRequestState
 }
