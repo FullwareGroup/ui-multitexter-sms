@@ -153,7 +153,7 @@ defineSlots<{
 
 const { prices } = usePricing()
 
-const UNITS_PER_PAGE = 2
+const UNITS_PER_PAGE = 4
 const recipients = ref('')
 const pages = ref(1)
 
