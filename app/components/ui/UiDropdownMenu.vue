@@ -2,6 +2,7 @@
   <span
     ref="wrapper"
     class="contents"
+    @mousedown="onMousedown"
     @click="onClick"
     @keydown="onTriggerKeydown"
     @focusout="onFocusout"
@@ -315,6 +316,10 @@ const onFocusout = (event: FocusEvent) => {
   ) {
     close()
   }
+}
+
+const onMousedown = (event: MouseEvent) => {
+  if (open.value) event.preventDefault()
 }
 
 const GAP = 6

@@ -54,24 +54,6 @@
 
     <UiFormError v-if="errorMessage" :message="errorMessage" />
 
-    <div
-      v-if="readyReportId"
-      class="border-border mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4"
-    >
-      <p class="text-sm">This report is already ready for download.</p>
-      <UiButton
-        variant="outline"
-        radius="lg"
-        :loading="downloading"
-        @click="download(readyReportId)"
-      >
-        <template #leading>
-          <DownloadIcon class="size-4" />
-        </template>
-        Download CSV
-      </UiButton>
-    </div>
-
     <div class="mt-6 flex justify-end">
       <UiButton type="submit" radius="lg" :loading="loading">
         Request report
@@ -83,7 +65,6 @@
 <script setup lang="ts">
 import * as Yup from 'yup'
 import { useField, useForm } from 'vee-validate'
-import { DownloadIcon } from '@lucide/vue'
 import { apiClient } from '@/repository/api'
 import type { SelectOption } from '@/components/ui/UiSelect.vue'
 import type { RequestReportRes } from '@/types/report'
@@ -112,11 +93,7 @@ const schema = Yup.object({
   status: Yup.string(),
 })
 
-const {
-  errors,
-  values: form,
-  handleSubmit,
-} = useForm({
+const { errors, handleSubmit } = useForm({
   validationSchema: schema,
   initialValues: {
     startDate: '',
@@ -132,11 +109,7 @@ const { value: senderName } = useField<string>('senderName')
 const { value: recipients } = useField<string>('recipients')
 const { value: status } = useField<string>('status')
 const loading = ref(false)
-const downloading = ref(false)
 const errorMessage = ref('')
-const readyReportId = ref<number | null>(null)
-
-watch(form, () => (readyReportId.value = null))
 
 const isUnavailableStart = (date: Date) =>
   date > today || (!!endDate.value && date > toDate(endDate.value))
@@ -144,24 +117,10 @@ const isUnavailableStart = (date: Date) =>
 const isUnavailableEnd = (date: Date) =>
   date > today || (!!startDate.value && date < toDate(startDate.value))
 
-const download = async (id: number) => {
-  try {
-    downloading.value = true
-    errorMessage.value = ''
-    const file = await apiClient.report.downloadReport(id)
-    saveFile(file, `delivery-report-${id}.csv`)
-  } catch (err) {
-    errorMessage.value = formatErrorResponse(err)
-  } finally {
-    downloading.value = false
-  }
-}
-
 const onSubmit = handleSubmit(async (values) => {
   try {
     loading.value = true
     errorMessage.value = ''
-    readyReportId.value = null
     const response = await apiClient.report.requestReport({
       startDate: values.startDate,
       endDate: values.endDate,
@@ -187,7 +146,9 @@ const onSubmit = handleSubmit(async (values) => {
     if (!existing?.duplicate) {
       errorMessage.value = formatErrorResponse(err)
     } else if (existing.state === 'ready_to_download') {
-      readyReportId.value = existing.request_id ?? null
+      $toast.info(
+        'This report is ready. You can download it from your requests below.',
+      )
     } else {
       $toast.info(existing.msg)
     }

@@ -35,7 +35,7 @@
       name="file"
       accept=".csv,text/csv"
       placeholder="Choose a CSV file"
-      description="CSV only, up to 10MB"
+      description="CSV only, up to 50MB"
       :disabled="loading"
       :error="errors.file"
       class="mt-6"
@@ -68,7 +68,7 @@ import { apiClient } from '@/repository/api'
 import type { ContactListMode } from '@/composables/useContactLists'
 import contactListFields from '@/composables/useContactLists'
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024
+const MAX_FILE_SIZE = 50 * 1024 * 1024
 
 const { $toast } = useNuxtApp()
 const { fetchContactLists } = useContactLists()
@@ -80,7 +80,7 @@ const schema = Yup.object({
     .test('csv', 'Choose a file that ends in .csv', (value) =>
       value ? value.name.toLowerCase().endsWith('.csv') : true,
     )
-    .test('size', 'Choose a file smaller than 10MB', (value) =>
+    .test('size', 'Choose a file smaller than 50MB', (value) =>
       value ? value.size <= MAX_FILE_SIZE : true,
     ),
   ...contactListFields,

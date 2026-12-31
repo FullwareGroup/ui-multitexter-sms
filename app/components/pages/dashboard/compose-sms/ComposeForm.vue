@@ -296,6 +296,7 @@ const EXTERNAL_ROUTE = -2
 const ACCOUNT_SUSPENDED = -3
 const INSUFFICIENT_UNITS = -7
 const VALIDATION_FAILED = -1
+const AFTER_HOURS_MIN_BALANCE = 2000
 
 const listIds = defineModel<number[]>('listIds', { default: () => [] })
 
@@ -306,6 +307,7 @@ const { senderIds, senderOptions, fetchSenderIds } = useSenderIds()
 const { countries, error: countriesError, fetchCountries } = useCountry()
 const { countContacts } = useContactLists()
 const { draft: quickCompose } = useQuickCompose()
+const { userDetail } = storeToRefs(useUserStore())
 const recurrentTypes = useState<RecurrentType[] | null>(
   'recurrent-types',
   () => null,
@@ -685,8 +687,12 @@ const isAfterHours = () => {
   return hour >= 20 || hour < 8
 }
 
+const canSkipAfterHoursPrompt = () =>
+  userDetail.value?.activated === 1 &&
+  parseNumber(userDetail.value.balance) >= AFTER_HOURS_MIN_BALANCE
+
 const sendNow = () => {
-  if (isAfterHours()) {
+  if (isAfterHours() && !canSkipAfterHoursPrompt()) {
     confirmingAfterHours.value = true
     return
   }

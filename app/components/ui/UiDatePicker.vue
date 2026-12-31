@@ -11,6 +11,7 @@
     <DatePicker
       v-bind="pickerAttrs"
       v-model:open="isOpen"
+      :editable="!coarsePointer"
       :value="model"
       :placeholder="placeholder"
       :disabled="disabled"
@@ -75,6 +76,10 @@ const autoId = useId()
 const inputId = computed(() => props.id ?? `ui-date-picker-${autoId}`)
 const messageId = computed(() => `${inputId.value}-message`)
 const message = computed(() => props.error || props.hint)
+
+// On touch screens the field is read-only, so tapping it opens the calendar
+// without the on-screen keyboard covering it. Typing still works with a mouse.
+const coarsePointer = useMediaQuery('(pointer: coarse)')
 
 const inputClasses = computed(() => [
   'h-11 w-full rounded-lg border pr-9 pl-3 text-base text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground/80 focus:ring-3 sm:text-sm',

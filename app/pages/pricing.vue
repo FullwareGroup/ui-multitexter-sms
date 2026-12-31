@@ -26,7 +26,7 @@ if (error.value) {
   })
 }
 
-prices.value = data.value?.status === 1 ? sortPrices(data.value.data) : []
+prices.value = data.value?.status === 1 ? getPriceTiers(data.value.data) : []
 
 usePageSeo({
   title: 'Bulk SMS Pricing in Nigeria',

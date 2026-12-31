@@ -135,7 +135,7 @@ import { apiClient } from '@/repository/api'
 
 const { ref: code, utm_source, utm_medium, utm_campaign } = useRoute().query
 const { startOtpFlow } = useOtpFlow()
-const { $gtag } = useNuxtApp()
+// const { $gtag } = useNuxtApp()
 
 const schema = Yup.object().shape({
   firstName: Yup.string()
@@ -214,10 +214,10 @@ const onSubmit = handleSubmit(async (values) => {
     })
     const smsFailed = response.status === -1 && !!response.data?.email_fallback
     if (response.status === 1 || smsFailed) {
-      $gtag('event', 'sign_up', {
+      /* $gtag('event', 'sign_up', {
         method: 'email',
         ref: code ? String(code) : undefined,
-      })
+      }) */
       await startOtpFlow({
         channel: 'phone',
         email: values.email,

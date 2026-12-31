@@ -25,7 +25,7 @@ import { apiClient } from '@/repository/api'
 import type { PaymentStatusState } from '@/types/payment'
 
 const route = useRoute()
-const { $toast, $gtag } = useNuxtApp()
+const { $toast } = useNuxtApp()
 const justPaid = useJustPaid()
 
 const status = ref<PaymentStatusState>('verifying')
@@ -62,10 +62,10 @@ onMounted(async () => {
       transid: reference.value,
     })
     if (response.status === 1) {
-      $gtag('event', 'purchase', {
+      /*  $gtag('event', 'purchase', {
         transaction_id: reference.value || undefined,
         payment_type: provider.value || undefined,
-      })
+      }) */
       $toast.success(response.msg)
       justPaid.value = true
       finish(
