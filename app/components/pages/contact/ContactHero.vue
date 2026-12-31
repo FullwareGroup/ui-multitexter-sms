@@ -1,15 +1,11 @@
 <template>
-  <section class="relative overflow-hidden py-16 lg:py-24">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--color-muted-foreground)_1px,transparent_1px)] mask-[linear-gradient(to_bottom,black,transparent)] bg-size-[24px_24px] opacity-25"
-    />
+  <section class="relative overflow-hidden pt-15">
     <div
       aria-hidden="true"
       class="bg-primary/15 pointer-events-none absolute -top-56 -right-32 size-144 rounded-full blur-3xl"
     />
 
-    <div class="wrapper relative">
+    <div class="wrapper relative py-16 lg:py-24">
       <p
         v-motion-fade-visible-once
         class="text-primary text-xs font-semibold tracking-[0.25em] uppercase"

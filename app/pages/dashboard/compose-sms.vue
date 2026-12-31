@@ -8,6 +8,7 @@
       </p>
 
       <div class="mt-6 max-w-2xl space-y-6 xl:max-w-264">
+        <ComposeSuspendedNotice v-if="user?.suspended" />
         <ComposeVerifyNotice
           v-if="userDetail && userDetail.activated !== 1"
           :email="userDetail.email"
@@ -28,7 +29,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const { $toast } = useNuxtApp()
-const { userDetail } = storeToRefs(useUserStore())
+const { user, userDetail } = storeToRefs(useUserStore())
 
 const justPaid = useJustPaid()
 

@@ -1,7 +1,9 @@
 <template>
   <div class="mx-auto w-full py-4 sm:py-0 md:w-lg">
-    <p class="text-2xl font-bold md:text-3xl">Welcome back</p>
-    <p class="text-muted-foreground mt-1">Sign in to access your account</p>
+    <p class="text-center text-2xl font-bold md:text-3xl">Welcome back</p>
+    <p class="text-muted-foreground mt-1 text-center">
+      Sign in to access your account
+    </p>
     <div class="border-border bg-surface mt-6 rounded-lg border px-8 py-6">
       <form @submit="onSubmit">
         <UiInput
@@ -91,6 +93,7 @@ import type { LoginReq } from '@/types/auth'
 const { activated } = useRoute().query
 const { $toast } = useNuxtApp()
 const { persistSession } = useAuth()
+const { startOtpFlow } = useOtpFlow()
 
 const schema = Yup.object().shape({
   email: Yup.string().required().email().label('Email address').trim(),
@@ -126,14 +129,24 @@ const login = async (body: LoginReq) => {
     loading.value = true
     errorMessage.value = ''
     const response = await apiClient.auth.login(body)
-    if (response.status === 1) {
-      persistSession(response)
-    } else if (response.status === -2 || response.status === -3) {
-      errorMessage.value = response.msg
+    if (isAuthSuccess(response)) {
+      await persistSession(response)
+    } else if (response.status === 1 && response.data?.destination) {
+      await startOtpFlow({
+        channel: 'login',
+        email: body.email,
+        mobileNumber: '',
+        password: body.password,
+        challenge: response.data,
+        codeSent: true,
+        notice: '',
+      })
     } else if (response.status === -4) {
       credentials.value = body
-      deletionDate.value = response.deletion_date
+      deletionDate.value = response.deletion_date ?? ''
       reactivating.value = true
+    } else {
+      errorMessage.value = response.msg
     }
   } catch (err) {
     errorMessage.value = formatErrorResponse(err)

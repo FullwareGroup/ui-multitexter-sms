@@ -16,6 +16,8 @@ import { MessageApi } from './modules/message'
 import { PersonalizedApi } from './modules/personalized'
 import { SenderIdApi } from './modules/sender-id'
 import { BroadcastApi } from './modules/broadcast'
+import { KycApi } from './modules/kyc'
+import { NotificationApi } from './modules/notification'
 
 const http = new HttpClient()
 
@@ -37,4 +39,6 @@ export const apiClient = {
   personalized: PersonalizedApi(http),
   senderId: SenderIdApi(http),
   broadcast: BroadcastApi(http),
+  kyc: KycApi(http),
+  notification: NotificationApi(http),
 }

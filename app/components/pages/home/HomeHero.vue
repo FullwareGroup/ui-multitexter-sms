@@ -1,9 +1,5 @@
 <template>
-  <section class="relative overflow-hidden">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--color-muted-foreground)_1px,transparent_1px)] mask-[linear-gradient(to_bottom,black,transparent)] bg-size-[24px_24px] opacity-25"
-    />
+  <section class="relative overflow-hidden pt-15">
     <div
       aria-hidden="true"
       class="bg-primary/15 pointer-events-none absolute -top-56 -right-32 size-144 rounded-full blur-3xl"
@@ -13,15 +9,8 @@
       class="wrapper relative grid items-center gap-12 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-24 xl:gap-20"
     >
       <div>
-        <p
-          class="border-border bg-surface/60 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur"
-        >
-          <span class="size-1.5 shrink-0 rounded-full bg-emerald-500" />
-          Welcome to MultiTexter Bulk SMS
-        </p>
-
         <h1
-          class="mt-6 text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl xl:text-6xl"
+          class="text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl xl:text-6xl"
         >
           Send Bulk SMS.
           <span class="text-primary block">Save time, save money.</span>
@@ -37,7 +26,7 @@
         <div class="mt-8">
           <NuxtLink
             to="/signup"
-            class="bg-primary text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 inline-flex h-12 items-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors ease-in outline-none focus-visible:ring-3"
+            class="bg-primary dark:text-dark-blue hover:bg-primary/85 focus-visible:ring-primary/40 inline-flex h-12 items-center gap-2 rounded-lg px-6 text-sm font-semibold text-white transition-colors ease-in outline-none focus-visible:ring-3"
           >
             Start here
             <ArrowRight class="size-4" />

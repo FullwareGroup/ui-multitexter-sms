@@ -1,7 +1,11 @@
 <template>
   <div class="mx-auto w-full py-4 sm:py-0 md:w-lg">
-    <p class="text-2xl font-bold md:text-3xl">Welcome to Multitexter</p>
-    <p class="text-muted-foreground mt-1">Let's get you signed up</p>
+    <p class="text-center text-2xl font-bold md:text-3xl">
+      Welcome to Multitexter
+    </p>
+    <p class="text-muted-foreground mt-1 text-center">
+      Let's get you signed up
+    </p>
     <div class="border-border bg-surface mt-6 rounded-lg border px-8 py-6">
       <form @submit="onSubmit">
         <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
@@ -68,7 +72,39 @@
           />
         </div>
 
-        <UiFormError v-if="errorMessage.length" :message="errorMessage" />
+        <div class="mt-6 space-y-3">
+          <UiCheckbox v-model="acceptTerms" name="acceptTerms" size="sm">
+            I agree to the
+            <NuxtLink
+              to="/terms"
+              target="_blank"
+              class="text-primary font-semibold"
+            >
+              Terms & Conditions
+            </NuxtLink>
+            and
+            <NuxtLink
+              to="/privacy-policy"
+              target="_blank"
+              class="text-primary font-semibold"
+            >
+              Privacy Policy
+            </NuxtLink>
+          </UiCheckbox>
+          <UiCheckbox
+            v-model="promotionalConsent"
+            name="promotionalConsent"
+            size="sm"
+          >
+            I agree to receive promotional messages
+          </UiCheckbox>
+        </div>
+
+        <UiFormError
+          v-if="errorMessage.length"
+          :message="errorMessage"
+          class="mt-5"
+        />
 
         <UiButton
           type="submit"
@@ -89,22 +125,6 @@
         </p>
       </form>
     </div>
-
-    <UiCheckbox
-      v-model="agreeTerms"
-      name="agreeTerms"
-      size="sm"
-      class="mt-5 items-center"
-    >
-      By continuing you agree to Multitexter
-      <NuxtLink to="/terms" class="text-primary font-semibold">
-        Terms
-      </NuxtLink>
-      &
-      <NuxtLink to="/privacy-policy" class="text-primary font-semibold">
-        Privacy Policy
-      </NuxtLink>
-    </UiCheckbox>
   </div>
 </template>
 
@@ -112,14 +132,17 @@
 import * as Yup from 'yup'
 import { useField, useForm } from 'vee-validate'
 import { apiClient } from '@/repository/api'
-import type { LoginReq } from '@/types/auth'
 
 const { ref: code, utm_source, utm_medium, utm_campaign } = useRoute().query
-const { persistSession } = useAuth()
-const { $toast } = useNuxtApp()
+const { startOtpFlow } = useOtpFlow()
+// const { $gtag } = useNuxtApp()
 
 const schema = Yup.object().shape({
-  firstName: Yup.string().required().label('Firstname').trim(),
+  firstName: Yup.string()
+    .required()
+    .label('Firstname')
+    .trim()
+    .matches(/^[\p{L}\s]+$/u, 'Use letters and spaces only'),
   lastName: Yup.string().required().label('Lastname').trim(),
   email: Yup.string().required().email().label('Email address').trim(),
   phoneNumber: Yup.string().required().label('Phone number').trim(),
@@ -127,12 +150,13 @@ const schema = Yup.object().shape({
     .required()
     .label('Password')
     .trim()
-    .min(12, 'Must be at least 12 characters')
+    .min(8, 'Must be at least 8 characters')
     .matches(/[A-Z]/, 'Must contain uppercase')
     .matches(/\d/, 'Must contain a number')
     .matches(/[^A-Za-z0-9]/, 'Must contain a special character'),
   companyName: Yup.string().label('Company name').trim(),
-  agreeTerms: Yup.boolean().oneOf([true]),
+  acceptTerms: Yup.boolean().required().oneOf([true]),
+  promotionalConsent: Yup.boolean(),
 })
 const { errors, handleSubmit, meta } = useForm({
   validationSchema: schema,
@@ -143,7 +167,8 @@ const { errors, handleSubmit, meta } = useForm({
     phoneNumber: '',
     password: '',
     companyName: '',
-    agreeTerms: true,
+    acceptTerms: true,
+    promotionalConsent: false,
   },
 })
 const { value: firstName } = useField<string>('firstName')
@@ -152,7 +177,8 @@ const { value: email } = useField<string>('email')
 const { value: phoneNumber } = useField<string>('phoneNumber')
 const { value: password } = useField<string>('password')
 const { value: companyName } = useField<string>('companyName')
-const { value: agreeTerms } = useField<boolean>('agreeTerms')
+const { value: acceptTerms } = useField<boolean>('acceptTerms')
+const { value: promotionalConsent } = useField<boolean>('promotionalConsent')
 const loading = ref(false)
 const errorMessage = ref<string | string[]>('')
 const isPasswordFocused = ref(false)
@@ -166,38 +192,43 @@ const handlePasswordBlur = () => {
   errorMessage.value = ''
 }
 
-const loginAfterSignup = async (body: LoginReq) => {
-  try {
-    const result = await apiClient.auth.login(body)
-    if (result.status === 1) return persistSession(result)
-  } catch {
-    //
-  }
-  $toast.success('Your account has been created. Log in to continue.')
-  return navigateTo('/login')
-}
-
 const onSubmit = handleSubmit(async (values) => {
   try {
     loading.value = true
     errorMessage.value = ''
-    const response = await apiClient.auth.signup({
+    const mobileNumber = formatPhoneNumber(values.phoneNumber)
+    const response = await apiClient.auth.register({
       email: values.email,
       firstname: values.firstName,
       lastname: values.lastName,
       password: values.password,
-      mobile_number: formatPhoneNumber(values.phoneNumber),
+      mobile_number: mobileNumber,
       password_confirmation: values.password,
+      company_name: values.companyName || undefined,
+      accept_terms: values.acceptTerms,
+      promotional_consent: values.promotionalConsent,
       ref: Number(code),
       source: utm_source as string,
       medium: utm_medium as string,
       campaign: utm_campaign as string,
     })
-    if (response.status === 1) {
-      await loginAfterSignup({
+    const smsFailed = response.status === -1 && !!response.data?.email_fallback
+    if (response.status === 1 || smsFailed) {
+      /* $gtag('event', 'sign_up', {
+        method: 'email',
+        ref: code ? String(code) : undefined,
+      }) */
+      await startOtpFlow({
+        channel: 'phone',
         email: values.email,
-        password: values.password,
+        mobileNumber,
+        password: '',
+        challenge: response.data ?? {},
+        codeSent: !smsFailed,
+        notice: smsFailed ? response.msg : '',
       })
+    } else if (response.status === -1) {
+      errorMessage.value = response.msg
     } else if (response.status === -2) {
       errorMessage.value = response.msg
         .split('.')

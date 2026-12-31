@@ -1,8 +1,18 @@
 // API Routes - Single source of truth for all API endpoints
 export const apiRoutes = {
   auth: {
-    login: '/login',
-    signup: '/register',
+    register: '/otp/register',
+    verifyPhone: '/otp/verify-phone',
+    resendSms: '/otp/resend',
+    sendEmailCode: '/otp/email',
+    verifyEmail: '/otp/verify-email',
+    login: '/otp/login',
+    verifyLogin: '/otp/verify-login',
+    session: '/otp/session',
+    logout: '/otp/logout',
+    sessions: '/otp/sessions',
+    revokeSession: (id: number) => `/otp/revoke-token/${id}`,
+    revokeAllSessions: '/otp/revoke-tokens',
     forgotPassword: '/password/email',
     checkResetCode: (token: string) =>
       `/password/find/${encodeURIComponent(token)}`,
@@ -15,6 +25,7 @@ export const apiRoutes = {
     password: '/change-password',
     deleteAccount: '/delete-account',
     reactivateAccount: '/reactivate-account',
+    rotateApiKey: '/rotate-api-key',
   },
   contact: {
     contactSales: '/contact-sales',
@@ -90,7 +101,6 @@ export const apiRoutes = {
     updateToLatest: (id: number) => `/dlr-request/${id}/update-to-latest`,
   },
   message: {
-    senderId: '/verified-sender',
     drafts: (page: number) => `/message/draft?page=${page}`,
     draft: (draftId: number) => `/message/draft/${draftId}`,
     deleteDraft: (draftId: number) => `/draft/delete/${draftId}`,
@@ -119,6 +129,7 @@ export const apiRoutes = {
   },
   senderId: {
     lists: '/get-sender',
+    timeline: (id: number) => `/sender/${id}/timeline`,
     create: '/register-sender',
     update: (id: number) => `/update-sender/${id}`,
     delete: '/delete-sender',
@@ -126,6 +137,20 @@ export const apiRoutes = {
   broadcast: {
     loggedInUsers: '/broadcasts',
     loggedOutUsers: '/broadcasts/guest',
+  },
+  kyc: {
+    status: '/kyc/status',
+    submit: '/kyc/submit',
+    submission: '/kyc/submission',
+  },
+  notification: {
+    list: '/notifications',
+    unreadCount: '/notifications/unread-count',
+    read: (id: string) => `/notifications/${id}/read`,
+    unread: (id: string) => `/notifications/${id}/unread`,
+    readAll: '/notifications/read-all',
+    delete: (id: string) => `/notifications/${id}`,
+    clearAll: '/notifications',
   },
 } as const
 

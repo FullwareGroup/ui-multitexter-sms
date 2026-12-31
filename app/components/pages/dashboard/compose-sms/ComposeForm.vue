@@ -58,7 +58,7 @@
               :error="errors.senderName"
             />
             <p class="text-muted-foreground mt-1.5 text-xs">
-              Test Your Sender Before Sending To Bulk.
+              Unique sender ID
               <NuxtLink
                 to="/caution-words"
                 class="text-primary font-semibold"
@@ -266,6 +266,10 @@
       :reason="failure.reason"
       :message="failure.message"
     />
+    <AccountSuspendedModal
+      v-model:open="suspended.open"
+      :message="suspended.message"
+    />
   </section>
 </template>
 
@@ -289,7 +293,7 @@ const FLASH_SMS = 2
 const MAX_REPEATS = 10
 const DUPLICATE_WINDOW = 60_000
 const EXTERNAL_ROUTE = -2
-const SESSION_EXPIRED = -3
+const ACCOUNT_SUSPENDED = -3
 const INSUFFICIENT_UNITS = -7
 const VALIDATION_FAILED = -1
 const AFTER_HOURS_MIN_BALANCE = 2000
@@ -299,7 +303,7 @@ const listIds = defineModel<number[]>('listIds', { default: () => [] })
 const route = useRoute()
 const { $toast } = useNuxtApp()
 const { fetchUserDetails } = useAuth()
-const { senderIds, fetchSenderIds } = useSenderIds()
+const { senderIds, senderOptions, fetchSenderIds } = useSenderIds()
 const { countries, error: countriesError, fetchCountries } = useCountry()
 const { countContacts } = useContactLists()
 const { draft: quickCompose } = useQuickCompose()
@@ -405,6 +409,7 @@ const failure = ref({
   reason: 'units' as 'units' | 'external',
   message: '',
 })
+const suspended = ref({ open: false, message: '' })
 const review = ref({
   open: false,
   message: '',
@@ -422,10 +427,6 @@ const {
   checkMessageLength,
   replaceKeyword,
 } = useComposeMessage(recipients, message)
-
-const senderOptions = computed(
-  () => senderIds.value?.map(({ sender }) => sender) ?? [],
-)
 
 const countryOptions = computed<SelectOption[]>(() =>
   (countries.value ?? []).map(({ id, name }) => ({ value: id, label: name })),
@@ -615,9 +616,8 @@ const sendMessage = async () => {
       }
     } else if (response.status === INSUFFICIENT_UNITS) {
       showFailure('units', response.msg)
-    } else if (response.status === SESSION_EXPIRED) {
-      $toast.error(response.msg)
-      navigateTo('/logout')
+    } else if (response.status === ACCOUNT_SUSPENDED) {
+      suspended.value = { open: true, message: response.msg }
     } else {
       errorMessage.value =
         response.msg || "We couldn't send your message. Please try again."
@@ -669,6 +669,8 @@ const scheduleMessage = async () => {
     if (response.status === 1) {
       $toast.success(response.msg || 'Your message is scheduled.')
       await navigateTo('/dashboard/scheduled-sms')
+    } else if (response.status === ACCOUNT_SUSPENDED) {
+      suspended.value = { open: true, message: response.msg }
     } else {
       errorMessage.value =
         response.msg || "We couldn't schedule your message. Please try again."

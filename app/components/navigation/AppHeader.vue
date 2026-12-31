@@ -1,6 +1,6 @@
 <template>
   <header class="sticky top-0 z-50">
-    <nav class="backdrop-blur-lg backdrop-saturate-180">
+    <nav>
       <div class="bg-sand text-charcoal">
         <div
           class="wrapper flex items-center justify-between gap-4 py-1.5 text-xs"
@@ -44,7 +44,15 @@
         </div>
       </div>
 
-      <div class="bg-background/50 border-border border-b">
+      <div
+        :class="
+          isMobileNavToggled
+            ? 'bg-background border-border border-b'
+            : isScrolled
+              ? 'bg-background/50 border-border border-b backdrop-blur-lg backdrop-saturate-180'
+              : 'border-transparent'
+        "
+      >
         <div class="wrapper flex h-15 items-center justify-between gap-2">
           <AppLogo />
 
@@ -61,6 +69,7 @@
           </ul>
 
           <div class="flex items-center gap-3">
+            <ThemeToggle />
             <div class="hidden items-center gap-2 md:flex">
               <template v-if="!isLoggedIn">
                 <NuxtLink
@@ -71,7 +80,7 @@
                 </NuxtLink>
                 <NuxtLink
                   to="/signup"
-                  class="bg-primary text-dark-blue hover:bg-primary/85 flex h-9 items-center rounded-lg px-4 text-sm font-semibold transition-all ease-in"
+                  class="bg-primary dark:text-dark-blue hover:bg-primary/85 flex h-9 items-center rounded-lg px-4 text-sm font-semibold text-white transition-all ease-in"
                 >
                   Sign Up
                 </NuxtLink>
@@ -80,7 +89,7 @@
               <NuxtLink
                 v-else
                 to="/dashboard"
-                class="bg-primary text-dark-blue hover:bg-primary/85 flex h-9 items-center rounded-lg px-4 text-sm font-semibold transition-all ease-in"
+                class="bg-primary dark:text-dark-blue hover:bg-primary/85 flex h-9 items-center rounded-lg px-4 text-sm font-semibold text-white transition-all ease-in"
               >
                 Go To Dashboard
               </NuxtLink>
@@ -138,7 +147,7 @@
               </NuxtLink>
               <NuxtLink
                 to="/signup"
-                class="bg-primary text-dark-blue hover:bg-primary/85 flex h-11 items-center justify-center rounded-lg text-sm font-semibold transition-all ease-in"
+                class="bg-primary dark:text-dark-blue hover:bg-primary/85 flex h-11 items-center justify-center rounded-lg text-sm font-semibold text-white transition-all ease-in"
                 @click="isMobileNavToggled = false"
               >
                 Sign Up
@@ -147,7 +156,7 @@
             <NuxtLink
               v-else
               to="/dashboard"
-              class="bg-primary text-dark-blue hover:bg-primary/85 flex h-11 items-center justify-center rounded-lg text-sm font-semibold transition-all ease-in"
+              class="bg-primary dark:text-dark-blue hover:bg-primary/85 flex h-11 items-center justify-center rounded-lg text-sm font-semibold text-white transition-all ease-in"
               @click="isMobileNavToggled = false"
             >
               Go to Dashboard
@@ -178,6 +187,7 @@ interface Menu {
 }
 
 const { isLoggedIn } = storeToRefs(useUserStore())
+const { y: scrollY } = useWindowScroll()
 
 const isMobileNavToggled = ref(false)
 const menus: Menu[] = [
@@ -207,6 +217,8 @@ const menus: Menu[] = [
     url: '/blog',
   },
 ]
+
+const isScrolled = computed(() => scrollY.value > 0)
 
 onKeyStroke('Escape', () => {
   isMobileNavToggled.value = false
